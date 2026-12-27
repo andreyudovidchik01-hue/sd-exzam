@@ -26,7 +26,6 @@
 html { scroll-behavior: smooth; }
 body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; }
 
-/* ===== HEADER ===== */
 header {
   background: linear-gradient(135deg, var(--primary), var(--primary-dark));
   color: #fff;
@@ -40,7 +39,6 @@ header {
 header h1 { font-size: 1.6rem; margin-bottom: 4px; }
 header p { font-size: 0.95rem; opacity: 0.9; margin-bottom: 12px; }
 
-/* ===== NAVIGATION TABS ===== */
 .nav-tabs {
   display: flex;
   gap: 8px;
@@ -64,7 +62,6 @@ header p { font-size: 0.95rem; opacity: 0.9; margin-bottom: 12px; }
 .nav-tab:hover { background: rgba(255,255,255,0.25); transform: translateY(-2px); }
 .nav-tab.active { background: #fff; color: var(--primary); }
 
-/* ===== CONTROLS ===== */
 .controls {
   display: flex;
   gap: 10px;
@@ -106,7 +103,6 @@ header p { font-size: 0.95rem; opacity: 0.9; margin-bottom: 12px; }
 .btn-pill:hover { transform: translateY(-2px); background: #f0f0f0; }
 #fileInput { display: none; }
 
-/* ===== LAYOUT ===== */
 .layout { display: flex; max-width: 1400px; margin: 0 auto; padding: 20px; gap: 20px; }
 aside {
   width: 280px;
@@ -141,7 +137,6 @@ aside a {
 aside a:hover { background: var(--bg); color: var(--primary); transform: translateX(4px); }
 main { flex: 1; min-width: 0; }
 
-/* ===== SECTIONS ===== */
 .section-title {
   background: var(--primary);
   color: #fff;
@@ -154,7 +149,6 @@ main { flex: 1; min-width: 0; }
 }
 .section-title:first-child { margin-top: 0; }
 
-/* ===== QUESTION CARDS ===== */
 .q-card {
   background: var(--card);
   border-radius: 10px;
@@ -207,7 +201,6 @@ main { flex: 1; min-width: 0; }
 }
 .q-card.open .q-answer { max-height: 60000px; padding: 16px 18px; }
 
-/* ===== CONTENT STYLES ===== */
 .q-answer p { margin-bottom: 10px; font-size: 0.92rem; }
 .q-answer ul, .q-answer ol { margin: 8px 0 12px 22px; font-size: 0.92rem; }
 .q-answer li { margin-bottom: 5px; }
@@ -216,7 +209,6 @@ main { flex: 1; min-width: 0; }
 .q-answer th { background: var(--bg); font-weight: 600; color: var(--primary-dark); }
 .q-answer tr:hover td { background: rgba(26,61,92,0.03); }
 
-/* ===== SPECIAL BLOCKS (for practice) ===== */
 .equipment-box {
   background: linear-gradient(135deg, #e8f4fd, #f0f8ff);
   border-left: 4px solid var(--info);
@@ -264,7 +256,6 @@ main { flex: 1; min-width: 0; }
 }
 .contraindications-box h4 { color: var(--danger); margin-bottom: 6px; font-size: 0.95rem; }
 
-/* ===== ALGORITHM STEPS ===== */
 .algorithm {
   background: #fafbfc;
   border: 1px solid var(--border);
@@ -295,7 +286,6 @@ main { flex: 1; min-width: 0; }
 }
 .step-content { flex: 1; font-size: 0.92rem; padding-top: 3px; }
 
-/* ===== VIDEO PLACEHOLDER ===== */
 .video-placeholder {
   background: linear-gradient(135deg, #1a1a2e, #16213e);
   border-radius: 10px;
@@ -318,7 +308,6 @@ main { flex: 1; min-width: 0; }
 .video-placeholder p { position: relative; z-index: 1; font-size: 0.9rem; opacity: 0.9; }
 .video-placeholder a { color: var(--accent); text-decoration: none; font-weight: 600; }
 
-/* ===== PROGRESS ===== */
 .progress {
   position: fixed;
   bottom: 20px;
@@ -332,13 +321,12 @@ main { flex: 1; min-width: 0; }
   z-index: 50;
 }
 
-/* ===== ANIMATIONS ===== */
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes slideIn { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
 @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.7; } 100% { opacity: 1; } }
 @keyframes scaleIn { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
+@keyframes spin { to { transform: rotate(360deg); } }
 
-/* ===== LOADING ===== */
 .loading { text-align: center; padding: 60px 20px; color: var(--text-light); font-size: 1.1rem; }
 .loading::after {
   content: '';
@@ -352,9 +340,7 @@ main { flex: 1; min-width: 0; }
   animation: spin 0.8s linear infinite;
   vertical-align: middle;
 }
-@keyframes spin { to { transform: rotate(360deg); } }
 
-/* ===== DIALOG ===== */
 .dialog-overlay {
   position: fixed;
   inset: 0;
@@ -400,7 +386,6 @@ main { flex: 1; min-width: 0; }
 .dialog-btn.primary:hover { background: var(--primary-dark); }
 .dialog-btn.secondary { background: var(--bg); color: var(--primary); border: 2px solid var(--border); }
 
-/* ===== EXAM MODAL ===== */
 .exam-modal {
   display: none;
   position: fixed;
@@ -566,7 +551,6 @@ main { flex: 1; min-width: 0; }
 .exam-rules h4 { color: var(--warning); margin-bottom: 8px; }
 .exam-rules ul { margin-left: 20px; font-size: 0.9rem; }
 
-/* ===== RESPONSIVE ===== */
 @media (max-width: 900px) {
   .layout { flex-direction: column; padding: 10px; }
   aside { width: 100%; position: static; max-height: none; }
@@ -587,7 +571,6 @@ main { flex: 1; min-width: 0; }
   .dialog-actions { flex-direction: column; }
 }
 
-/* ===== SCROLLBAR ===== */
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
 </style>
@@ -617,7 +600,6 @@ main { flex: 1; min-width: 0; }
 
 <div class="progress" id="progress">0 / 0</div>
 
-<!-- DIALOG -->
 <div id="errorDialog" class="dialog-overlay">
   <div class="dialog-box">
     <div class="dialog-icon">⚠️</div>
@@ -636,7 +618,6 @@ main { flex: 1; min-width: 0; }
   </div>
 </div>
 
-<!-- EXAM -->
 <div id="examModal" class="exam-modal">
   <div class="exam-content">
     <button class="exam-close" onclick="closeExam()">×</button>
@@ -666,548 +647,298 @@ main { flex: 1; min-width: 0; }
 </div>
 
 <script>
-/* ============ ПАРСЕР: понимает ОБА формата файлов ============ */
-
-// Формат A: "ВОПРОС N." / "Раздел:" / "Ответ:" / [ТАБЛИЦА:...]
-function parseTheory(text) {
-  const qs = [];
-  const blocks = text.split(/\n={5,}\n|\n-{5,}\n/);
-  blocks.forEach(block => {
-    block = block.trim();
-    if (!block) return;
-    const m = block.match(/^(?:ВОПРОС|Вопрос)\s+(\d+)[\.\s]+(.+?)(?:\n|$)/m);
-    if (!m) return;
-    const sec = block.match(/^Раздел:\s*(.+?)$/m);
-    let ans = '';
-    const ai = block.search(/^Ответ:\s*/m);
-    if (ai !== -1) {
-      ans = block.substring(ai + block.match(/^Ответ:\s*/m)[0].length).trim();
-    } else {
-      // Если нет "Ответ:", берём всё после заголовка
-      const firstLineEnd = block.indexOf('\n');
-      ans = firstLineEnd !== -1 ? block.substring(firstLineEnd).trim() : '';
+/* ================= ПАРСЕР ТЕОРИИ ================= */
+function parseTheory(text){
+  const qs=[];
+  text.split(/\n={3,}\n/).forEach(block=>{
+    block=block.trim(); if(!block) return;
+    const m=block.match(/^(?:ВОПРОС|Вопрос)\s+(\d+)[\.\s]+(.+?)(?:\n|$)/);
+    if(!m) return;
+    const lines=block.split(/\r?\n/);
+    let section=null, ans=[], inAns=false;
+    for(let i=1;i<lines.length;i++){
+      const t=lines[i].trim(); let mm;
+      if((mm=t.match(/^Раздел\s*[:\-—]?\s*(.*)$/i))){ if(mm[1]) section=mm[1]; continue; }
+      if((mm=t.match(/^Ответ\s*[:\-—]?\s*(.*)$/i))){ inAns=true; if(mm[1]) ans.push(mm[1]); continue; }
+      if(inAns) ans.push(lines[i]);
     }
-    const num = +m[1];
-    qs.push({
-      num,
-      title: m[2].trim(),
-      section: sec ? sec[1].trim() : sectionForTheoryNum(num),
-      answer: ans,
-      answerHtml: formatAnswer(ans),
-      type: 'theory'
-    });
+    const answer=ans.join('\n').trim();
+    const num=+m[1];
+    qs.push({num, title:m[2].trim(), section:section||sectionForTheoryNum(num),
+      answer, answerHtml:formatAnswer(answer), type:'theory'});
   });
   return qs;
 }
 
-// Формат B: "ПРАКТИЧЕСКОЕ ЗАДАНИЕ N." с блоками Цель/Показания/Алгоритм
-function parsePractice(text) {
-  const qs = [];
-  const blocks = text.split(/\n={5,}\n|\n-{5,}\n/);
-  blocks.forEach(block => {
-    block = block.trim();
-    if (!block) return;
-    const m = block.match(/^(?:ПРАКТИЧЕСКОЕ ЗАДАНИЕ|Практическое задание)\s+(\d+)[\.\s]+(.+?)(?:\n|$)/m);
-    if (!m) return;
-    const num = +m[1];
-    const title = m[2].trim();
-    
-    // Извлекаем блоки
-    const goal = extractBlock(block, /^(?:Цель|Цель:)\s*/m);
-    const indications = extractBlock(block, /^(?:Показания|Показания:)\s*/m);
-    const contraindications = extractBlock(block, /^(?:Противопоказания|Противопоказания:)\s*/m);
-    const equipment = extractBlock(block, /^(?:Что накрыть на манипуляционный стол|Что накрыть на столик|Оснащение|Накрыть на столик)[:\s]*/m);
-    const containers = extractBlock(block, /^(?:Куда и в какие контейнеры|Контейнеры|Отходы)[:\s]*/m);
-    const algorithm = extractBlock(block, /^(?:Алгоритм|Ход манипуляции|Алгоритм выполнения|Алгоритм:)\s*/m);
-    const video = extractBlock(block, /^(?:Видео|Video|Видео:)\s*/m);
-    
-    // Основной ответ - всё что не вошло в блоки
-    let mainAnswer = block;
-    const markers = [/^(?:Цель|Показания|Противопоказания|Что накрыть|Куда и в какие|Алгоритм|Видео|Оснащение|Накрыть)/m];
-    markers.forEach(re => {
-      const idx = mainAnswer.search(re);
-      if (idx !== -1) mainAnswer = mainAnswer.substring(0, idx);
-    });
-    // Убираем заголовок
-    const firstLineEnd = mainAnswer.indexOf('\n');
-    if (firstLineEnd !== -1) mainAnswer = mainAnswer.substring(firstLineEnd).trim();
-    
-    qs.push({
-      num,
-      title,
-      section: sectionForPracticeNum(num),
-      answer: mainAnswer,
-      answerHtml: formatAnswer(mainAnswer),
-      goal: goal ? formatAnswer(goal) : null,
-      indications: indications ? formatAnswer(indications) : null,
-      contraindications: contraindications ? formatAnswer(contraindications) : null,
-      equipment: equipment ? formatAnswer(equipment) : null,
-      containers: containers ? formatAnswer(containers) : null,
-      algorithm: algorithm ? formatAnswer(algorithm) : null,
-      video: video ? video.trim() : null,
-      type: 'practice'
-    });
+/* ================= ПАРСЕР ПРАКТИКИ (построчный сканер) ================= */
+const SEC_INLINE=[
+  ['goal',            /^(?:Цель)\s*[:\-—]?\s*(.*)$/i],
+  ['indications',     /^(?:Показания)\s*[:\-—]?\s*(.*)$/i],
+  ['contraindications',/^(?:Противопоказания)\s*[:\-—]?\s*(.*)$/i],
+  ['video',           /^(?:Видео|Video)\s*[:\-—]?\s*(.*)$/i],
+];
+const SEC_HEADER=[
+  ['equipment',  /^(?:Что накрыть|Накрыть на столик|Оснащение)/i],
+  ['containers', /^(?:Куда и в какие|Контейнеры|Отходы)/i],
+  ['algorithm',  /^(?:Алгоритм|Ход манипуляции|Алгоритм выполнения)/i],
+];
+
+function parsePractice(text){
+  const qs=[];
+  text.split(/\n={3,}\n/).forEach(block=>{
+    block=block.trim(); if(!block) return;
+    const m=block.match(/^(?:ПРАКТИЧЕСКОЕ ЗАДАНИЕ|Практическое задание)\s+(\d+)[\.\s]+(.+?)(?:\n|$)/i);
+    if(!m) return;
+    const num=+m[1], title=m[2].trim();
+    const lines=block.split(/\r?\n/);
+    const sec={goal:'',indications:'',contraindications:'',equipment:'',containers:'',algorithm:'',video:'',main:''};
+    let cur='main';
+    for(let i=1;i<lines.length;i++){
+      const t=lines[i].trim(); if(!t) continue;
+      let hit=false;
+      for(const [k,re] of SEC_INLINE){
+        const mm=t.match(re);
+        if(mm){ cur=k; if(mm[1]) sec[k]+=(sec[k]?'\n':'')+mm[1]; hit=true; break; }
+      }
+      if(hit) continue;
+      for(const [k,re] of SEC_HEADER){
+        if(re.test(t)){ cur=k; hit=true; break; }
+      }
+      if(hit) continue;
+      sec[cur]+=(sec[cur]?'\n':'')+t;
+    }
+    const q={num,title,section:sectionForPracticeNum(num),type:'practice',
+      goal:sec.goal, indications:sec.indications, contraindications:sec.contraindications,
+      equipment:sec.equipment, containers:sec.containers, algorithm:sec.algorithm,
+      video:sec.video, main:sec.main};
+    q.goalHtml=sec.goal?formatAnswer(sec.goal):'';
+    q.indicationsHtml=sec.indications?formatAnswer(sec.indications):'';
+    q.contraindicationsHtml=sec.contraindications?formatAnswer(sec.contraindications):'';
+    q.equipmentHtml=sec.equipment?formatAnswer(sec.equipment):'';
+    q.containersHtml=sec.containers?formatAnswer(sec.containers):'';
+    q.algorithmHtml=sec.algorithm?formatAlgorithm(sec.algorithm):'';
+    q.mainHtml=sec.main?formatAnswer(sec.main):'';
+    q.answer=[sec.goal,sec.indications,sec.contraindications,sec.equipment,sec.algorithm,sec.containers,sec.main].filter(Boolean).join('\n');
+    q.answerHtml=[q.mainHtml,q.goalHtml,q.indicationsHtml,q.contraindicationsHtml,q.equipmentHtml,q.algorithmHtml,q.containersHtml].filter(Boolean).join('');
+    qs.push(q);
   });
   return qs;
 }
 
-function extractBlock(text, re) {
-  const match = text.match(re);
-  if (!match) return null;
-  const start = match.index + match[0].length;
-  // Ищем конец блока (следующий заголовок или конец текста)
-  const endMarkers = /^(?:Цель|Показания|Противопоказания|Что накрыть|Куда и в какие|Алгоритм|Видео|Оснащение|Накрыть|==========)/m;
-  let end = text.length;
-  for (let i = start; i < text.length; i++) {
-    if (i > start + 5 && endMarkers.test(text.substring(i))) {
-      end = i;
-      break;
+function sectionForTheoryNum(n){
+  if(n<=10)return 'Основы сестринского дела';
+  if(n<=20)return 'Санитарно-эпидемиологический режим';
+  if(n<=30)return 'Стерилизация и обработка МИ';
+  if(n<=40)return 'Уход за пациентом';
+  if(n<=50)return 'Лихорадка и неотложные состояния';
+  return 'Лабораторные и инструментальные исследования';
+}
+function sectionForPracticeNum(n){
+  if(n<=10)return 'Дезинфекция и стерилизация';
+  if(n<=20)return 'Гигиенический уход';
+  if(n<=30)return 'Измерения и мониторинг';
+  if(n<=40)return 'Клизмы и физиопроцедуры';
+  if(n<=50)return 'Забор биоматериала';
+  if(n<=60)return 'Инъекции и инфузии';
+  return 'Неотложная помощь и повязки';
+}
+
+/* ================= ФОРМАТТЕР ТЕКСТА ================= */
+function formatAnswer(text){
+  if(!text) return '';
+  const tokens=[];
+  text=text.replace(/\[ТАБЛИЦА:\s*([^\]]*)\]([\s\S]*?)\[КОНЕЦ ТАБЛИЦЫ\]/g,(m,t,b)=>{
+    tokens.push(buildTable(t.trim(),b)); return '\u0001'+(tokens.length-1)+'\u0001';});
+  const lines=text.split(/\r?\n/); let out='',i=0;
+  while(i<lines.length){
+    const line=lines[i].trim(); if(!line){i++;continue;}
+    const tok=line.match(/^\u0001(\d+)\u0001$/); if(tok){out+=tokens[+tok[1]];i++;continue;}
+    if(line.includes('|')&&line.split('|').length>=2){
+      const rows=[]; while(i<lines.length&&lines[i].trim().includes('|')){rows.push(lines[i].trim());i++;}
+      out+=rowsToTable('',rows); continue;
     }
+    if(/^\d{1,3}[\.\)]\s+/.test(line)){
+      const items=[]; while(i<lines.length){const l=lines[i].trim();
+        if(/^\d{1,3}[\.\)]\s+/.test(l)){items.push(l.replace(/^\d{1,3}[\.\)]\s+/,''));i++;}else break;}
+      out+='<ol>'+items.map(t=>`<li>${escapeHtml(t)}</li>`).join('')+'</ol>'; continue;
+    }
+    if(/^[•\-\*]\s+/.test(line)){
+      const items=[]; while(i<lines.length){const l=lines[i].trim();
+        if(/^[•\-\*]\s+/.test(l)){items.push(l.replace(/^[•\-\*]\s+/,''));i++;}else break;}
+      out+='<ul>'+items.map(t=>`<li>${escapeHtml(t)}</li>`).join('')+'</ul>'; continue;
+    }
+    const para=[line]; i++;
+    while(i<lines.length){const l=lines[i].trim();
+      if(!l||/^\u0001\d+\u0001$/.test(l)||l.includes('|')||/^[•\-\*]\s+/.test(l)||/^\d{1,3}[\.\)]\s+/.test(l))break;
+      para.push(l); i++;}
+    out+=`<p>${escapeHtml(para.join('\n')).replace(/\n/g,'<br>')}</p>`;
   }
-  return text.substring(start, end).trim();
-}
-
-function sectionForTheoryNum(n) {
-  if (n <= 10) return 'Основы сестринского дела';
-  if (n <= 20) return 'Санитарно-эпидемиологический режим';
-  if (n <= 30) return 'Стерилизация и обработка МИ';
-  if (n <= 40) return 'Уход за пациентом';
-  if (n <= 50) return 'Лихорадка и неотложные состояния';
-  if (n <= 63) return 'Лабораторные и инструментальные исследования';
-  return 'Дополнительно';
-}
-
-function sectionForPracticeNum(n) {
-  if (n <= 10) return 'Дезинфекция и стерилизация';
-  if (n <= 20) return 'Гигиенический уход';
-  if (n <= 30) return 'Измерения и мониторинг';
-  if (n <= 40) return 'Клизмы и физиопроцедуры';
-  if (n <= 50) return 'Забор биоматериала';
-  if (n <= 60) return 'Инъекции и инфузии';
-  if (n <= 69) return 'Неотложная помощь и повязки';
-  return 'Дополнительно';
-}
-
-/* ============ HTML-ФОРМАТТЕР ============ */
-function formatAnswer(text) {
-  if (!text) return '';
-  
-  // Обработка таблиц [ТАБЛИЦА:...]
-  const tokens = [];
-  text = text.replace(/\[ТАБЛИЦА:\s*([^\]]*)\]([\s\S]*?)\[КОНЕЦ ТАБЛИЦЫ\]/g, (m, t, b) => {
-    tokens.push(buildTable(t.trim(), b));
-    return '\u0001' + (tokens.length - 1) + '\u0001';
-  });
-  
-  const lines = text.split(/\r?\n/);
-  let out = '', i = 0;
-  
-  while (i < lines.length) {
-    const line = lines[i].trim();
-    if (!line) { i++; continue; }
-    
-    // Токен таблицы
-    const tok = line.match(/^\u0001(\d+)\u0001$/);
-    if (tok) { out += tokens[+tok[1]]; i++; continue; }
-    
-    // Таблица через |
-    if (line.includes('|') && line.split('|').length >= 2) {
-      const rows = [];
-      while (i < lines.length && lines[i].trim().includes('|')) {
-        rows.push(lines[i].trim());
-        i++;
-      }
-      out += rowsToTable('', rows);
-      continue;
-    }
-    
-    // Нумерованный список (1. 2. 3.)
-    const isNum = /^\d{1,3}[\.\)]\s+/.test(line);
-    // Маркированный список
-    const isBul = /^[•\-\*]\s+/.test(line);
-    
-    if (isNum) {
-      const items = [];
-      while (i < lines.length) {
-        const l = lines[i].trim();
-        if (/^\d{1,3}[\.\)]\s+/.test(l)) {
-          items.push(l.replace(/^\d{1,3}[\.\)]\s+/, ''));
-          i++;
-        } else break;
-      }
-      out += '<ol>' + items.map(t => `<li>${escapeHtml(t)}</li>`).join('') + '</ol>';
-      continue;
-    }
-    
-    if (isBul) {
-      const items = [];
-      while (i < lines.length) {
-        const l = lines[i].trim();
-        if (/^[•\-\*]\s+/.test(l)) {
-          items.push(l.replace(/^[•\-\*]\s+/, ''));
-          i++;
-        } else break;
-      }
-      out += '<ul>' + items.map(t => `<li>${escapeHtml(t)}</li>`).join('') + '</ul>';
-      continue;
-    }
-    
-    // Параграф
-    const para = [line];
-    i++;
-    while (i < lines.length) {
-      const l = lines[i].trim();
-      if (!l || /^\u0001\d+\u0001$/.test(l) || l.includes('|') || /^[•\-\*]\s+/.test(l) || /^\d{1,3}[\.\)]\s+/.test(l)) break;
-      para.push(l);
-      i++;
-    }
-    out += `<p>${escapeHtml(para.join('\n')).replace(/\n/g, '<br>')}</p>`;
-  }
-  
   return out;
 }
 
-function buildTable(title, body) {
-  const rows = body.split('\n').map(l => l.trim()).filter(l => l);
-  return rowsToTable(title, rows);
+function formatAlgorithm(text){
+  if(!text) return '';
+  let out='';
+  text.split(/\r?\n/).forEach(l=>{
+    const t=l.trim(); if(!t) return;
+    const m=t.match(/^(\d{1,3})[\.\)]\s+(.*)$/);
+    if(m) out+=`<div class="step"><div class="step-number">${m[1]}</div><div class="step-content">${escapeHtml(m[2])}</div></div>`;
+    else if(/^[•\-\*]\s+/.test(t)) out+=`<div class="step"><div class="step-number">•</div><div class="step-content">${escapeHtml(t.replace(/^[•\-\*]\s+/,''))}</div></div>`;
+    else out+=`<p>${escapeHtml(t)}</p>`;
+  });
+  return out;
 }
 
-function rowsToTable(title, rows) {
-  if (!rows.length) return '';
-  let html = '<table>';
-  if (title) html += `<caption style="caption-side:top;text-align:left;font-weight:600;color:var(--primary-dark);padding:6px 0;font-size:.9rem">${escapeHtml(title)}</caption>`;
-  html += '<thead><tr>' + rows[0].split('|').map(c => `<th>${escapeHtml(c.trim())}</th>`).join('') + '</tr></thead><tbody>';
-  for (let r = 1; r < rows.length; r++) {
-    html += '<tr>' + rows[r].split('|').map(c => `<td>${escapeHtml(c.trim())}</td>`).join('') + '</tr>';
+function buildTable(title,body){return rowsToTable(title,body.split('\n').map(l=>l.trim()).filter(l=>l));}
+function rowsToTable(title,rows){
+  if(!rows.length) return '';
+  let html='<table>';
+  if(title) html+=`<caption style="caption-side:top;text-align:left;font-weight:600;color:var(--primary-dark);padding:6px 0;font-size:.9rem">${escapeHtml(title)}</caption>`;
+  html+='<thead><tr>'+rows[0].split('|').map(c=>`<th>${escapeHtml(c.trim())}</th>`).join('')+'</tr></thead><tbody>';
+  for(let r=1;r<rows.length;r++) html+='<tr>'+rows[r].split('|').map(c=>`<td>${escapeHtml(c.trim())}</td>`).join('')+'</tr>';
+  return html+'</tbody></table>';
+}
+function escapeHtml(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+
+/* ================= АВТОЗАГРУЗКА ================= */
+const FILE_CANDIDATES=['theory.txt','practice.txt'];
+async function loadQuestions(){
+  let all=[],ok=false;
+  for(const name of FILE_CANDIDATES){
+    try{
+      const res=await fetch('./'+name); if(!res.ok) continue;
+      const text=await res.text(); if(!text.trim()) continue;
+      const qs=/ПРАКТИЧЕСКОЕ ЗАДАНИЕ/i.test(text)?parsePractice(text):parseTheory(text);
+      if(qs.length){all=all.concat(qs);ok=true;}
+    }catch(e){}
   }
-  return html + '</tbody></table>';
+  if(ok) renderAll(all);
+  else{document.getElementById('fileList').textContent=FILE_CANDIDATES.join(', ');
+    document.getElementById('mainContent').innerHTML='';showErrorDialog();}
 }
+function showErrorDialog(){document.getElementById('errorDialog').classList.add('active');}
+function closeErrorDialog(){document.getElementById('errorDialog').classList.remove('active');}
 
-function escapeHtml(s) {
-  const d = document.createElement('div');
-  d.textContent = s;
-  return d.innerHTML;
+/* ================= РЕНДЕР ================= */
+let allQuestions=[],currentTab='theory';
+function renderAll(q){allQuestions=q;renderTab(currentTab);}
+function renderTab(tab){
+  currentTab=tab;
+  const main=document.getElementById('mainContent'),side=document.getElementById('sidebarContent');
+  main.innerHTML='';side.innerHTML='';
+  if(tab==='norms'){main.innerHTML='<div class="section-title">📜 Нормативные правовые акты РБ</div>'+buildNormsSection();
+    document.getElementById('progress').textContent='НПА';return;}
+  const list=allQuestions.filter(q=>q.type===tab);
+  if(!list.length){main.innerHTML='<div class="loading">Нет данных для раздела «'+tab+'»</div>';return;}
+  const map={};let c=1;
+  list.forEach(q=>{(map[q.section]=map[q.section]||{id:'s'+c++,name:q.section,qs:[]}).qs.push(q);});
+  Object.values(map).forEach(sec=>{
+    const a=document.createElement('a');a.href='#'+sec.id;a.textContent=`${sec.name} (${sec.qs[0].num}–${sec.qs[sec.qs.length-1].num})`;side.appendChild(a);
+    const t=document.createElement('div');t.className='section-title';t.id=sec.id;t.textContent=a.textContent;main.appendChild(t);
+    sec.qs.forEach(q=>main.appendChild(buildQuestionCard(q)));
+  });
+  document.getElementById('progress').textContent=list.length+' вопросов';
+  document.querySelectorAll('.q-header').forEach(h=>h.onclick=()=>h.parentElement.classList.toggle('open'));
+  document.querySelectorAll('.q-answer table').forEach(tb=>{
+    const hs=[...tb.querySelectorAll('thead th')].map(th=>th.textContent.trim());
+    tb.querySelectorAll('tbody tr').forEach(r=>r.querySelectorAll('td').forEach((td,i)=>hs[i]&&td.setAttribute('data-label',hs[i])));
+  });
 }
-
-/* ============ АВТОЗАГРУЗКА ============ */
-const FILE_CANDIDATES = ['theory.txt', 'practice.txt'];
-
-async function loadQuestions() {
-  let allQs = [];
-  let loaded = false;
-  
-  for (const name of FILE_CANDIDATES) {
-    try {
-      const res = await fetch('./' + name);
-      if (!res.ok) continue;
-      const text = await res.text();
-      if (!text.trim()) continue;
-      
-      const qs = name.includes('theory') ? parseTheory(text) : parsePractice(text);
-      if (qs.length > 0) {
-        allQs = allQs.concat(qs);
-        loaded = true;
-      }
-    } catch (e) { /* пробуем следующее имя */ }
-  }
-  
-  if (loaded) {
-    renderAll(allQs);
+function buildQuestionCard(q){
+  const card=document.createElement('div');card.className='q-card';card.dataset.num=q.num;
+  let body='';
+  if(q.type==='practice'){
+    if(q.goalHtml)            body+=`<div class="goal-box"><h4>🎯 Цель:</h4>${q.goalHtml}</div>`;
+    if(q.indicationsHtml)     body+=`<div class="indications-box"><h4>✅ Показания:</h4>${q.indicationsHtml}</div>`;
+    if(q.contraindicationsHtml)body+=`<div class="contraindications-box"><h4>🚫 Противопоказания:</h4>${q.contraindicationsHtml}</div>`;
+    if(q.equipmentHtml)       body+=`<div class="equipment-box"><h4>🧰 Что накрыть на манипуляционный стол:</h4>${q.equipmentHtml}</div>`;
+    if(q.algorithmHtml)       body+=`<div class="algorithm"><h4>📋 Алгоритм выполнения:</h4>${q.algorithmHtml}</div>`;
+    if(q.containersHtml)      body+=`<div class="containers-box"><h4>🗑️ Куда и в какие контейнеры сложить:</h4>${q.containersHtml}</div>`;
+    if(q.video)               body+=`<div class="video-placeholder"><p>📹 Видео: <a href="${q.video}" target="_blank">Открыть</a></p></div>`;
+    if(q.mainHtml)            body+=`<div class="main-answer">${q.mainHtml}</div>`;
   } else {
-    document.getElementById('fileList').textContent = FILE_CANDIDATES.join(', ');
-    document.getElementById('mainContent').innerHTML = '';
-    showErrorDialog();
+    body=q.answerHtml||'<p><em>Ответ отсутствует</em></p>';
   }
-}
-
-function showErrorDialog() { document.getElementById('errorDialog').classList.add('active'); }
-function closeErrorDialog() { document.getElementById('errorDialog').classList.remove('active'); }
-
-/* ============ РЕНДЕР ============ */
-let allQuestions = [];
-let currentTab = 'theory';
-
-function renderAll(questions) {
-  allQuestions = questions;
-  renderTab(currentTab);
-}
-
-function renderTab(tab) {
-  currentTab = tab;
-  const main = document.getElementById('mainContent');
-  const sidebar = document.getElementById('sidebarContent');
-  main.innerHTML = '';
-  sidebar.innerHTML = '';
-  
-  let filtered = allQuestions.filter(q => q.type === tab || (tab === 'norms' && q.num >= 1));
-  if (tab === 'norms') {
-    // Для НПА показываем специальный раздел
-    main.innerHTML = '<div class="section-title">📜 Нормативные правовые акты РБ</div>' + buildNormsSection();
-    document.getElementById('progress').textContent = 'НПА';
-    return;
-  }
-  
-  if (!filtered.length) {
-    main.innerHTML = '<div class="loading">Вопросы не найдены</div>';
-    return;
-  }
-  
-  // Группировка по разделам
-  const map = {};
-  let c = 1;
-  filtered.forEach(q => {
-    if (!map[q.section]) map[q.section] = { id: 's' + c++, name: q.section, qs: [] };
-    map[q.section].qs.push(q);
-  });
-  
-  Object.values(map).forEach(sec => {
-    const a = document.createElement('a');
-    a.href = '#' + sec.id;
-    a.textContent = `${sec.name} (${sec.qs[0].num}–${sec.qs[sec.qs.length - 1].num})`;
-    sidebar.appendChild(a);
-    
-    const t = document.createElement('div');
-    t.className = 'section-title';
-    t.id = sec.id;
-    t.textContent = a.textContent;
-    main.appendChild(t);
-    
-    sec.qs.forEach(q => {
-      const card = buildQuestionCard(q);
-      main.appendChild(card);
-    });
-  });
-  
-  document.getElementById('progress').textContent = `${filtered.length} вопросов`;
-  
-  // Обработчики раскрытия
-  document.querySelectorAll('.q-header').forEach(h => {
-    h.onclick = () => h.parentElement.classList.toggle('open');
-  });
-  
-  // Добавляем data-label для таблиц
-  document.querySelectorAll('.q-answer table').forEach(tb => {
-    const hs = [...tb.querySelectorAll('thead th')].map(th => th.textContent.trim());
-    tb.querySelectorAll('tbody tr').forEach(r => {
-      r.querySelectorAll('td').forEach((td, i) => {
-        if (hs[i]) td.setAttribute('data-label', hs[i]);
-      });
-    });
-  });
-}
-
-function buildQuestionCard(q) {
-  const card = document.createElement('div');
-  card.className = 'q-card';
-  card.dataset.num = q.num;
-  
-  let contentHtml = '';
-  
-  // Специальные блоки для практики
-  if (q.type === 'practice') {
-    if (q.goal) contentHtml += `<div class="goal-box"><h4>🎯 Цель:</h4>${q.goal}</div>`;
-    if (q.indications) contentHtml += `<div class="indications-box"><h4>✅ Показания:</h4>${q.indications}</div>`;
-    if (q.contraindications) contentHtml += `<div class="contraindications-box"><h4>🚫 Противопоказания:</h4>${q.contraindications}</div>`;
-    if (q.equipment) contentHtml += `<div class="equipment-box"><h4>🧰 Что накрыть на манипуляционный стол:</h4>${q.equipment}</div>`;
-    if (q.containers) contentHtml += `<div class="containers-box"><h4>🗑️ Контейнеры для отходов:</h4>${q.containers}</div>`;
-    if (q.algorithm) contentHtml += `<div class="algorithm"><h4>📋 Алгоритм выполнения:</h4>${q.algorithm}</div>`;
-    if (q.video) {
-      contentHtml += `<div class="video-placeholder"><p>📹 Видео-материал: <a href="${q.video}" target="_blank">Открыть</a></p></div>`;
-    }
-  }
-  
-  // Основной ответ (если есть)
-  if (q.answerHtml) {
-    contentHtml += `<div class="main-answer">${q.answerHtml}</div>`;
-  }
-  
-  card.innerHTML = `
-    <div class="q-header">
-      <span class="q-number">${q.num}</span>
-      <span class="q-title">${escapeHtml(q.title)}</span>
-      <span class="q-toggle">+</span>
-    </div>
-    <div class="q-answer">${contentHtml}</div>
-  `;
-  
+  card.innerHTML=`<div class="q-header"><span class="q-number">${q.num}</span><span class="q-title">${escapeHtml(q.title)}</span><span class="q-toggle">+</span></div><div class="q-answer">${body}</div>`;
   return card;
 }
+function buildNormsSection(){return `<div class="card" style="background:var(--card);padding:20px;border-radius:10px;box-shadow:var(--shadow)"><h3 style="color:var(--primary);margin-bottom:12px">Основные НПА РБ</h3><table><tr><th>№</th><th>Вид</th><th>Номер</th><th>Дата</th><th>Название</th></tr><tr><td>1</td><td>Закон РБ</td><td>2435-XII</td><td>18.06.1993</td><td>«О здравоохранении»</td></tr><tr><td>2</td><td>Закон РБ</td><td>340-З</td><td>07.01.2012</td><td>«О сан-эпид благополучии населения»</td></tr><tr><td>3</td><td>Пост. МЗ РБ</td><td>73</td><td>05.07.2017</td><td>СанПиН к организациям, оказывающим медпомощь</td></tr><tr><td>4</td><td>Приказ МЗ РБ</td><td>1065</td><td>02.08.2024</td><td>Дезинфекция, ПСО и стерилизация МИ</td></tr><tr><td>5</td><td>Пост. МЗ РБ</td><td>137/44</td><td>02.09.2024</td><td>Порядок обращения с медотходами</td></tr><tr><td>6</td><td>Пост. МЗ РБ</td><td>106</td><td>21.11.2019</td><td>Организация диетического питания</td></tr></table></div>`;}
 
-function buildNormsSection() {
-  return `
-    <div class="card" style="background:var(--card);padding:20px;border-radius:10px;box-shadow:var(--shadow);margin-bottom:15px;">
-      <h3 style="color:var(--primary);margin-bottom:12px;">Основные НПА Республики Беларусь</h3>
-      <table>
-        <tr><th>№</th><th>Вид документа</th><th>Номер</th><th>Дата</th><th>Название</th></tr>
-        <tr><td>1</td><td>Закон РБ</td><td>2435-XII</td><td>18.06.1993</td><td>«О здравоохранении»</td></tr>
-        <tr><td>2</td><td>Закон РБ</td><td>340-З</td><td>07.01.2012</td><td>«О санитарно-эпидемиологическом благополучии населения»</td></tr>
-        <tr><td>3</td><td>Постановление МЗ РБ</td><td>73</td><td>05.07.2017</td><td>СанПиН «Санитарно-эпидемиологические требования к организациям, оказывающим медицинскую помощь»</td></tr>
-        <tr><td>4</td><td>Приказ МЗ РБ</td><td>1065</td><td>02.08.2024</td><td>«О проведении дезинфекции, ПСО и стерилизации медицинских изделий»</td></tr>
-        <tr><td>5</td><td>Постановление МЗ РБ</td><td>137/44</td><td>02.09.2024</td><td>«О порядке обращения с медицинскими отходами»</td></tr>
-        <tr><td>6</td><td>Постановление МЗ РБ</td><td>106</td><td>21.11.2019</td><td>«Об утверждении Инструкции о порядке организации диетического питания»</td></tr>
-      </table>
-    </div>
-  `;
-}
+document.querySelectorAll('.nav-tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.nav-tab').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');renderTab(t.dataset.tab);});
 
-/* ============ НАВИГАЦИЯ ПО ВКЛАДКАМ ============ */
-document.querySelectorAll('.nav-tab').forEach(tab => {
-  tab.onclick = () => {
-    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-    tab.classList.add('active');
-    renderTab(tab.dataset.tab);
-  };
+document.getElementById('searchInput').addEventListener('input',e=>{
+  const q=e.target.value.toLowerCase().trim();
+  document.querySelectorAll('.q-card').forEach(card=>{
+    const hit=card.textContent.toLowerCase().includes(q);
+    card.style.display=hit?'':'none';
+    if(q&&hit)card.classList.add('open'); else if(!q)card.classList.remove('open');});
+  document.querySelectorAll('.section-title').forEach(sec=>{
+    let n=sec.nextElementSibling,vis=false;
+    while(n&&!n.classList.contains('section-title')){if(n.classList.contains('q-card')&&n.style.display!=='none')vis=true;n=n.nextElementSibling;}
+    sec.style.display=vis?'':'none';});
 });
 
-/* ============ ПОИСК ============ */
-document.getElementById('searchInput').addEventListener('input', e => {
-  const q = e.target.value.toLowerCase().trim();
-  document.querySelectorAll('.q-card').forEach(card => {
-    const hit = card.textContent.toLowerCase().includes(q);
-    card.style.display = hit ? '' : 'none';
-    if (q && hit) card.classList.add('open');
-    else if (!q) card.classList.remove('open');
-  });
-  document.querySelectorAll('.section-title').forEach(sec => {
-    let n = sec.nextElementSibling, vis = false;
-    while (n && !n.classList.contains('section-title')) {
-      if (n.classList.contains('q-card') && n.style.display !== 'none') vis = true;
-      n = n.nextElementSibling;
-    }
-    sec.style.display = vis ? '' : 'none';
-  });
-});
+document.getElementById('fileInput').addEventListener('change',e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=ev=>{const t=ev.target.result;
+    const qs=/ПРАКТИЧЕСКОЕ ЗАДАНИЕ/i.test(t)?parsePractice(t):parseTheory(t);
+    allQuestions=allQuestions.concat(qs);renderTab(currentTab);};
+  r.readAsText(f,'UTF-8');});
 
-/* ============ ЗАГРУЗКА ФАЙЛА ============ */
-document.getElementById('fileInput').addEventListener('change', e => {
-  const f = e.target.files[0];
-  if (!f) return;
-  const r = new FileReader();
-  r.onload = ev => {
-    const text = ev.target.result;
-    const qs = /ПРАКТИЧЕСКОЕ ЗАДАНИЕ/i.test(text) ? parsePractice(text) : parseTheory(text);
-    allQuestions = allQuestions.concat(qs);
-    renderTab(currentTab);
-  };
-  r.readAsText(f, 'UTF-8');
-});
-
-/* ============ ЭКЗАМЕН ============ */
-let curQ = [], timer, timeLeft = 1800;
-
-function openExam() {
-  if (!allQuestions.length) { alert('Сначала дождитесь загрузки вопросов!'); return; }
-  const g = document.getElementById('ticketsGrid');
-  g.innerHTML = '';
-  for (let i = 1; i <= 34; i++) {
-    const b = document.createElement('button');
-    b.className = 'ticket-btn';
-    b.textContent = 'Билет ' + i;
-    b.onclick = () => startExam(i);
-    g.appendChild(b);
-  }
-  document.getElementById('examModal').classList.add('active');
-  showScreen('screenSelect');
-}
-
-function closeExam() {
-  document.getElementById('examModal').classList.remove('active');
-  clearInterval(timer);
-}
-
-function showScreen(id) {
-  ['screenSelect', 'screenExam', 'screenResult'].forEach(s => {
-    document.getElementById(s).classList.toggle('active', s === id);
-  });
-}
-
-document.getElementById('examBtn').onclick = openExam;
-
-function startExam(n) {
-  curQ = [...allQuestions].sort(() => 0.5 - Math.random()).slice(0, 3);
-  const c = document.getElementById('questionsContainer');
-  c.innerHTML = `<h3 style="text-align:center;margin-bottom:20px">📝 Билет №${n}</h3>`;
-  curQ.forEach((q, i) => {
-    const d = document.createElement('div');
-    d.className = 'exam-question-block';
-    d.innerHTML = `<h3>Вопрос ${i + 1}: ${escapeHtml(q.title)}</h3><textarea class="exam-textarea" id="answer-${i}" placeholder="Ваш развернутый ответ..."></textarea>`;
-    c.appendChild(d);
-  });
+/* ================= ЭКЗАМЕН ================= */
+let curQ=[],timer,timeLeft=1800;
+function openExam(){if(!allQuestions.length){alert('Сначала дождитесь загрузки вопросов!');return;}
+  const g=document.getElementById('ticketsGrid');g.innerHTML='';
+  for(let i=1;i<=34;i++){const b=document.createElement('button');b.className='ticket-btn';b.textContent='Билет '+i;b.onclick=()=>startExam(i);g.appendChild(b);}
+  document.getElementById('examModal').classList.add('active');showScreen('screenSelect');}
+function closeExam(){document.getElementById('examModal').classList.remove('active');clearInterval(timer);}
+function showScreen(id){['screenSelect','screenExam','screenResult'].forEach(s=>document.getElementById(s).classList.toggle('active',s===id));}
+document.getElementById('examBtn').onclick=openExam;
+function startExam(n){
+  curQ=[...allQuestions].sort(()=>0.5-Math.random()).slice(0,3);
+  const c=document.getElementById('questionsContainer');
+  c.innerHTML=`<h3 style="text-align:center;margin-bottom:20px">📝 Билет №${n}</h3>`;
+  curQ.forEach((q,i)=>{
+    const d=document.createElement('div');d.className='exam-question-block';
+    d.innerHTML=`<h3>Вопрос ${i+1}: ${escapeHtml(q.title)}</h3><textarea class="exam-textarea" id="answer-${i}" placeholder="Ваш развернутый ответ..."></textarea>`;
+    c.appendChild(d);});
   showScreen('screenExam');
-  timeLeft = 1800;
-  tick();
-  clearInterval(timer);
-  timer = setInterval(() => {
-    timeLeft--;
-    tick();
-    if (timeLeft <= 0) finishExam();
-  }, 1000);
-}
-
-function tick() {
-  const d = document.getElementById('timerDisplay');
-  d.textContent = `${String(Math.floor(timeLeft / 60)).padStart(2, '0')}:${String(timeLeft % 60).padStart(2, '0')}`;
-  d.className = 'timer' + (timeLeft < 60 ? ' critical' : timeLeft < 300 ? ' warning' : '');
-}
-
-function finishExam() {
-  clearInterval(timer);
-  showScreen('screenResult');
-  const rc = document.getElementById('resultsContainer');
-  rc.innerHTML = '';
-  let total = 0;
-  curQ.forEach((q, i) => {
-    const ua = document.getElementById('answer-' + i).value.trim();
-    let score = 0, fb;
-    if (!ua) { score = 0; fb = '❌ Ответ отсутствует.'; }
-    else {
-      const w = ua.split(/\s+/).length;
-      const kw = extractKeywords(q.answer || '');
-      const mp = kw.length ? kw.filter(k => ua.toLowerCase().includes(k.toLowerCase())).length / kw.length : 0;
-      if (w < 10) { score = 2; fb = '⚠️ Слишком кратко.'; }
-      else if (mp > .6 && w > 50) { score = 10; fb = '✅ Отличный ответ!'; }
-      else if (mp > .4 && w > 30) { score = 8; fb = '👍 Хороший ответ.'; }
-      else if (mp > .2) { score = 6; fb = '📝 Поверхностно.'; }
-      else { score = 4; fb = '⚠️ Есть неточности.'; }
-    }
-    total += score;
-    const cls = score >= 8 ? 'high' : score >= 5 ? 'medium' : 'low';
-    const d = document.createElement('div');
-    d.className = 'result-item';
-    d.innerHTML = `
-      <h4>Вопрос ${i + 1}: ${escapeHtml(q.title)}</h4>
-      <div class="result-score ${cls}">Оценка: ${score}/10</div>
-      <div class="result-feedback"><b>Комментарий:</b> ${fb}</div>
-      <div class="result-feedback"><b>Объём:</b> ${ua ? ua.split(/\s+/).length : 0} слов</div>
-      <details class="result-details"><summary>📖 Эталонный ответ</summary><div>${q.answerHtml || 'Нет эталонного ответа'}</div></details>
-    `;
-    rc.appendChild(d);
-  });
-  const pct = Math.round(total / 30 * 100);
-  const grade = pct >= 90 ? 'Отлично 🏆' : pct >= 75 ? 'Хорошо 👍' : pct >= 60 ? 'Удовлетворительно 📝' : 'Неудовлетворительно ❌';
-  document.getElementById('totalScoreDisplay').innerHTML = `Итог: ${total} / 30 (${pct}%)<br><span style="font-size:1.2rem">${grade}</span>`;
-}
-
-function resetExam() { showScreen('screenSelect'); }
-
-function extractKeywords(html) {
-  const t = document.createElement('div');
-  t.innerHTML = html;
-  return (t.innerText || '').match(/[а-яА-ЯёЁ]{5,}/g) || [];
-}
-
-document.getElementById('examModal').addEventListener('click', e => {
-  if (e.target.id === 'examModal') closeExam();
-});
-
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
-    if (document.getElementById('errorDialog').classList.contains('active')) closeErrorDialog();
-    else closeExam();
-  }
-});
-
-window.addEventListener('DOMContentLoaded', loadQuestions);
+  timeLeft=1800;tick();clearInterval(timer);timer=setInterval(()=>{timeLeft--;tick();if(timeLeft<=0)finishExam();},1000);}
+function tick(){const d=document.getElementById('timerDisplay');
+  d.textContent=`${String(Math.floor(timeLeft/60)).padStart(2,'0')}:${String(timeLeft%60).padStart(2,'0')}`;
+  d.className='timer'+(timeLeft<60?' critical':timeLeft<300?' warning':'');}
+function finishExam(){
+  clearInterval(timer);showScreen('screenResult');
+  const rc=document.getElementById('resultsContainer');rc.innerHTML='';let total=0;
+  curQ.forEach((q,i)=>{
+    const ua=document.getElementById('answer-'+i).value.trim();
+    let score=0,fb;
+    if(!ua){score=0;fb='❌ Ответ отсутствует.';}
+    else{
+      const w=ua.split(/\s+/).length;
+      const kw=extractKeywords(q.answer||'');
+      const mp=kw.length?kw.filter(k=>ua.toLowerCase().includes(k.toLowerCase())).length/kw.length:0;
+      if(w<10){score=2;fb='⚠️ Слишком кратко.';}
+      else if(mp>.6&&w>50){score=10;fb='✅ Отличный ответ!';}
+      else if(mp>.4&&w>30){score=8;fb='👍 Хороший ответ.';}
+      else if(mp>.2){score=6;fb='📝 Поверхностно.';}
+      else{score=4;fb='⚠️ Есть неточности.';}}
+    total+=score;
+    const cls=score>=8?'high':score>=5?'medium':'low';
+    const d=document.createElement('div');d.className='result-item';
+    d.innerHTML=`<h4>Вопрос ${i+1}: ${escapeHtml(q.title)}</h4><div class="result-score ${cls}">Оценка: ${score}/10</div><div class="result-feedback"><b>Комментарий:</b> ${fb}</div><div class="result-feedback"><b>Объём:</b> ${ua?ua.split(/\s+/).length:0} слов</div><details class="result-details"><summary>📖 Эталонный ответ</summary><div>${q.answerHtml||'Нет эталонного ответа'}</div></details>`;
+    rc.appendChild(d);});
+  const pct=Math.round(total/30*100);
+  const grade=pct>=90?'Отлично 🏆':pct>=75?'Хорошо 👍':pct>=60?'Удовлетворительно 📝':'Неудовлетворительно ❌';
+  document.getElementById('totalScoreDisplay').innerHTML=`Итог: ${total} / 30 (${pct}%)<br><span style="font-size:1.2rem">${grade}</span>`;}
+function resetExam(){showScreen('screenSelect');}
+function extractKeywords(html){const t=document.createElement('div');t.innerHTML=html;return (t.innerText||'').match(/[а-яА-ЯёЁ]{5,}/g)||[];}
+document.getElementById('examModal').addEventListener('click',e=>{if(e.target.id==='examModal')closeExam();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('errorDialog').classList.contains('active'))closeErrorDialog();else closeExam();}});
+window.addEventListener('DOMContentLoaded',loadQuestions);
 </script>
 </body>
 </html>
