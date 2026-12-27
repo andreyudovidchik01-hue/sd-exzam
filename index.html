@@ -5,582 +5,199 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Сестринское дело и манипуляционная техника | II курс | Пинский ГМК 2026/2027</title>
 <style>
-:root {
-  --primary: #1a3d5c;
-  --primary-dark: #0f2a42;
-  --primary-light: #2c5f8a;
-  --accent: #4a90d9;
-  --bg: #f5f7fa;
-  --card: #ffffff;
-  --text: #2c3e50;
-  --text-light: #5a6c7d;
-  --border: #e1e8ed;
-  --shadow: 0 2px 8px rgba(0,0,0,0.08);
-  --shadow-hover: 0 4px 16px rgba(0,0,0,0.12);
-  --success: #27ae60;
-  --warning: #f39c12;
-  --danger: #e74c3c;
-  --info: #3498db;
+:root{
+  --primary:#1a3d5c; --primary-dark:#0f2a42; --primary-light:#2c5f8a;
+  --accent:#4a90d9; --bg:#f5f7fa; --card:#fff; --text:#2c3e50; --text-light:#5a6c7d;
+  --border:#e1e8ed; --shadow:0 2px 8px rgba(0,0,0,.08); --shadow-hover:0 4px 16px rgba(0,0,0,.12);
+  --success:#27ae60; --warning:#f39c12; --danger:#e74c3c; --info:#3498db;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:var(--bg);color:var(--text);line-height:1.75;font-size:15.5px;min-height:100vh}
 
-header {
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-  color: #fff;
-  padding: 24px 20px;
-  text-align: center;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-header h1 { font-size: 1.6rem; margin-bottom: 4px; }
-header p { font-size: 0.95rem; opacity: 0.9; margin-bottom: 12px; }
+header{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:22px 20px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.15);position:sticky;top:0;z-index:100}
+header h1{font-size:1.55rem;margin-bottom:4px;letter-spacing:.3px}
+header p{font-size:.95rem;opacity:.92;margin-bottom:14px}
+.nav-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;max-width:950px;margin:0 auto}
+.nav-tab{padding:10px 20px;background:rgba(255,255,255,.15);color:#fff;border:none;border-radius:25px;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .2s;backdrop-filter:blur(10px);font-family:inherit}
+.nav-tab:hover{background:rgba(255,255,255,.28);transform:translateY(-2px)}
+.nav-tab.active{background:#fff;color:var(--primary)}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:950px;margin:14px auto 0}
+.search-bar{flex:1;min-width:220px;position:relative}
+.search-bar input{width:100%;padding:12px 16px 12px 44px;border:none;border-radius:30px;font-size:1rem;outline:none;box-shadow:0 2px 6px rgba(0,0,0,.2);font-family:inherit}
+.search-bar::before{content:'🔍';position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:1.1rem}
+.btn-pill{padding:12px 20px;background:#fff;color:var(--primary);border:none;border-radius:30px;font-size:.95rem;font-weight:600;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .2s;font-family:inherit}
+.btn-pill:hover{transform:translateY(-2px);background:#f0f0f0}
+#fileInput{display:none}
 
-.nav-tabs {
-  display: flex;
-  gap: 8px;
-  justify-content: center;
-  flex-wrap: wrap;
-  max-width: 900px;
-  margin: 0 auto;
-}
-.nav-tab {
-  padding: 10px 20px;
-  background: rgba(255,255,255,0.15);
-  color: #fff;
-  border: none;
-  border-radius: 25px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
-  backdrop-filter: blur(10px);
-}
-.nav-tab:hover { background: rgba(255,255,255,0.25); transform: translateY(-2px); }
-.nav-tab.active { background: #fff; color: var(--primary); }
+.layout{display:flex;max-width:1400px;margin:0 auto;padding:20px;gap:20px}
+aside{width:285px;flex-shrink:0;position:sticky;top:190px;align-self:flex-start;max-height:calc(100vh - 210px);overflow-y:auto;background:var(--card);border-radius:12px;box-shadow:var(--shadow);padding:16px}
+aside h3{font-size:.95rem;color:var(--primary);margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid var(--border)}
+aside a{display:block;padding:8px 12px;color:var(--text);text-decoration:none;border-radius:6px;font-size:.88rem;transition:background .2s,color .2s,transform .2s;margin-bottom:2px}
+aside a:hover{background:var(--bg);color:var(--primary);transform:translateX(4px)}
+main{flex:1;min-width:0}
 
-.controls {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-  flex-wrap: wrap;
-  max-width: 900px;
-  margin: 16px auto 0;
-}
-.search-bar { flex: 1; min-width: 220px; position: relative; }
-.search-bar input {
-  width: 100%;
-  padding: 12px 16px 12px 44px;
-  border: none;
-  border-radius: 30px;
-  font-size: 1rem;
-  outline: none;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-}
-.search-bar::before {
-  content: '🔍';
-  position: absolute;
-  left: 16px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 1.1rem;
-}
-.btn-pill {
-  padding: 12px 20px;
-  background: #fff;
-  color: var(--primary);
-  border: none;
-  border-radius: 30px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-  transition: transform 0.2s;
-}
-.btn-pill:hover { transform: translateY(-2px); background: #f0f0f0; }
-#fileInput { display: none; }
+.section-title{background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;padding:14px 20px;border-radius:10px;margin:26px 0 12px;font-size:1.1rem;font-weight:600;box-shadow:var(--shadow)}
+.section-title:first-child{margin-top:0}
 
-.layout { display: flex; max-width: 1400px; margin: 0 auto; padding: 20px; gap: 20px; }
-aside {
-  width: 280px;
-  flex-shrink: 0;
-  position: sticky;
-  top: 180px;
-  align-self: flex-start;
-  max-height: calc(100vh - 200px);
-  overflow-y: auto;
-  background: var(--card);
-  border-radius: 12px;
-  box-shadow: var(--shadow);
-  padding: 16px;
-}
-aside h3 {
-  font-size: 0.95rem;
-  color: var(--primary);
-  margin-bottom: 10px;
-  padding-bottom: 8px;
-  border-bottom: 2px solid var(--border);
-}
-aside a {
-  display: block;
-  padding: 8px 12px;
-  color: var(--text);
-  text-decoration: none;
-  border-radius: 6px;
-  font-size: 0.88rem;
-  transition: background 0.2s, color 0.2s, transform 0.2s;
-  margin-bottom: 2px;
-}
-aside a:hover { background: var(--bg); color: var(--primary); transform: translateX(4px); }
-main { flex: 1; min-width: 0; }
+.q-card{background:var(--card);border-radius:10px;margin-bottom:10px;box-shadow:var(--shadow);overflow:hidden;border-left:5px solid var(--accent);transition:transform .15s,box-shadow .15s;animation:slideIn .4s ease}
+.q-card:hover{transform:translateX(4px);box-shadow:var(--shadow-hover)}
+.q-header{padding:14px 18px;cursor:pointer;display:flex;align-items:flex-start;gap:12px;user-select:none}
+.q-header:hover{background:rgba(74,144,217,.06)}
+.q-number{background:var(--primary);color:#fff;min-width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0}
+.q-title{flex:1;font-weight:600;font-size:1rem;padding-top:5px;color:var(--primary-dark)}
+.q-toggle{color:var(--accent);font-size:1.4rem;font-weight:bold;transition:transform .3s;flex-shrink:0;padding-top:2px}
+.q-card.open .q-toggle{transform:rotate(45deg)}
+.q-answer{max-height:0;overflow:hidden;transition:max-height .5s ease,padding .3s ease;padding:0 20px;border-top:1px solid var(--border)}
+.q-card.open .q-answer{max-height:200000px;padding:18px 20px}
 
-.section-title {
-  background: var(--primary);
-  color: #fff;
-  padding: 14px 20px;
-  border-radius: 10px;
-  margin: 24px 0 12px;
-  font-size: 1.1rem;
-  font-weight: 600;
-  box-shadow: var(--shadow);
-}
-.section-title:first-child { margin-top: 0; }
+/* ===== ТИПОГРАФИКА ОТВЕТА ===== */
+.q-answer p{margin-bottom:12px;font-size:.97rem}
+.q-answer .subhead{color:var(--primary);font-size:1.08rem;font-weight:700;margin:18px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--border)}
+.q-answer .subhead-key{color:#b7791f;background:#fff8e1;border-left:4px solid var(--warning);padding:8px 14px;border-radius:6px;margin:18px 0 8px;font-size:1.05rem;font-weight:700}
+.q-answer ul,.q-answer ol{margin:8px 0 14px 24px;font-size:.95rem}
+.q-answer li{margin-bottom:7px}
+.q-answer strong{color:var(--primary-dark)}
+.q-answer em{color:var(--text-light)}
+.q-answer code{background:#f0f4f8;padding:2px 7px;border-radius:4px;font-size:.88em;color:var(--primary-dark);font-family:'Consolas','Courier New',monospace}
+.q-answer table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.9rem;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.q-answer th{background:var(--primary);color:#fff;font-weight:600;padding:11px 14px;text-align:left}
+.q-answer td{border-bottom:1px solid var(--border);padding:10px 14px;vertical-align:top}
+.q-answer tr:hover td{background:#f8fafc}
+.q-answer caption{caption-side:top;text-align:left;font-weight:700;color:var(--primary-dark);padding:8px 0;font-size:.95rem}
 
-.q-card {
-  background: var(--card);
-  border-radius: 10px;
-  margin-bottom: 10px;
-  box-shadow: var(--shadow);
-  overflow: hidden;
-  border-left: 4px solid var(--primary);
-  transition: transform 0.15s, box-shadow 0.15s;
-  animation: slideIn 0.4s ease;
-}
-.q-card:hover { transform: translateY(-1px); box-shadow: var(--shadow-hover); }
-.q-header {
-  padding: 14px 18px;
-  cursor: pointer;
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  user-select: none;
-}
-.q-header:hover { background: rgba(26,61,92,0.05); }
-.q-number {
-  background: var(--primary);
-  color: #fff;
-  min-width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  font-size: 0.85rem;
-  flex-shrink: 0;
-}
-.q-title { flex: 1; font-weight: 600; font-size: 0.95rem; padding-top: 4px; }
-.q-toggle {
-  color: var(--primary);
-  font-size: 1.3rem;
-  font-weight: bold;
-  transition: transform 0.3s;
-  flex-shrink: 0;
-  padding-top: 2px;
-}
-.q-card.open .q-toggle { transform: rotate(45deg); }
-.q-answer {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.5s ease, padding 0.3s ease;
-  padding: 0 18px;
-  border-top: 1px solid var(--border);
-}
-.q-card.open .q-answer { max-height: 60000px; padding: 16px 18px; }
+/* ===== СПЕЦБЛОКИ ПРАКТИКИ ===== */
+.goal-box{background:linear-gradient(135deg,#e8f5e9,#f1f8e9);border-left:4px solid var(--success);border-radius:8px;padding:12px 16px;margin:12px 0}
+.goal-box h4{color:var(--success);margin-bottom:6px;font-size:.98rem}
+.indications-box{background:linear-gradient(135deg,#e3f2fd,#e8f4fd);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;margin:12px 0}
+.indications-box h4{color:var(--accent);margin-bottom:6px;font-size:.98rem}
+.contraindications-box{background:linear-gradient(135deg,#ffebee,#fff5f5);border-left:4px solid var(--danger);border-radius:8px;padding:12px 16px;margin:12px 0}
+.contraindications-box h4{color:var(--danger);margin-bottom:6px;font-size:.98rem}
+.equipment-box{background:#e8f4f8;border:2px solid var(--accent);border-radius:10px;padding:14px 16px;margin:12px 0}
+.equipment-box h4{color:var(--primary);margin-bottom:10px;font-size:.98rem}
+.equipment-box ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px;counter-reset:eq}
+.equipment-box ol li{background:#fff;padding:7px 10px 7px 36px;border-radius:6px;border-left:3px solid var(--accent);font-size:.88rem;position:relative;counter-increment:eq;margin:0}
+.equipment-box ol li::before{content:counter(eq);position:absolute;left:8px;top:7px;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:.72rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.equipment-box ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px}
+.equipment-box ul li{background:#fff;padding:7px 12px;border-radius:6px;border-left:3px solid var(--accent);font-size:.88rem;margin:0}
+.containers-box{background:#fff3cd;border-left:4px solid var(--warning);border-radius:8px;padding:12px 16px;margin:12px 0}
+.containers-box h4{color:#b7791f;margin-bottom:8px;font-size:.98rem}
+.containers-box ul{margin:0 0 0 20px;font-size:.9rem}
+.containers-box li{margin-bottom:4px}
+.containers-box li strong{color:#b7791f}
 
-.q-answer p { margin-bottom: 10px; font-size: 0.92rem; }
-.q-answer ul, .q-answer ol { margin: 8px 0 12px 22px; font-size: 0.92rem; }
-.q-answer li { margin-bottom: 5px; }
-.q-answer table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.88rem; }
-.q-answer th, .q-answer td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; vertical-align: top; }
-.q-answer th { background: var(--bg); font-weight: 600; color: var(--primary-dark); }
-.q-answer tr:hover td { background: rgba(26,61,92,0.03); }
+.algorithm{background:#f8f9fa;border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:12px 0}
+.algorithm h4{color:var(--primary);margin-bottom:10px;font-size:.98rem}
+.algorithm h5{color:var(--primary-light);margin:14px 0 8px;font-size:.92rem;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px dashed var(--border);padding-bottom:4px}
+.algorithm p{font-size:.92rem;margin-bottom:8px}
+.step{display:flex;align-items:flex-start;margin-bottom:8px;padding:9px 11px;background:#fff;border-radius:6px;border-left:3px solid var(--success);box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.step-number{background:var(--success);color:#fff;min-width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.78rem;margin-right:12px;flex-shrink:0}
+.step-content{flex:1;font-size:.93rem;padding-top:4px}
+.step-content strong{color:var(--primary-dark)}
 
-.equipment-box {
-  background: linear-gradient(135deg, #e8f4fd, #f0f8ff);
-  border-left: 4px solid var(--info);
-  border-radius: 8px;
-  padding: 12px 16px;
-  margin: 12px 0;
-}
-.equipment-box h4 { color: var(--info); margin-bottom: 8px; font-size: 0.95rem; }
-.equipment-box ul { margin: 6px 0 6px 20px; font-size: 0.9rem; }
+.video-placeholder{background:linear-gradient(135deg,#1a1a2e,#16213e);border-radius:10px;padding:26px 20px;margin:12px 0;text-align:center;color:#fff;position:relative;overflow:hidden}
+.video-placeholder::before{content:'▶';font-size:2.6rem;opacity:.35;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.video-placeholder p{position:relative;z-index:1;font-size:.92rem;opacity:.95}
+.video-placeholder a{color:var(--accent);text-decoration:none;font-weight:700}
 
-.containers-box {
-  background: linear-gradient(135deg, #fff3e0, #fff8f0);
-  border-left: 4px solid var(--warning);
-  border-radius: 8px;
-  padding: 12px 16px;
-  margin: 12px 0;
-}
-.containers-box h4 { color: #e67e22; margin-bottom: 8px; font-size: 0.95rem; }
-.containers-box ul { margin: 6px 0 6px 20px; font-size: 0.9rem; }
+/* ===== ГЛАВНАЯ ===== */
+.hero{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-light) 100%);color:#fff;padding:34px 22px;border-radius:15px;margin-bottom:20px;text-align:center;box-shadow:var(--shadow)}
+.hero h2{font-size:2rem;margin-bottom:8px}
+.hero p{opacity:.92;font-size:1.05rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:22px}
+.stat-card{background:rgba(255,255,255,.16);padding:18px;border-radius:12px;backdrop-filter:blur(10px)}
+.stat-number{font-size:2.4rem;font-weight:800}
+.stat-label{font-size:.9rem;opacity:.9}
+.info-card{background:var(--card);border-radius:12px;padding:22px;box-shadow:var(--shadow);border-left:5px solid var(--accent);margin-bottom:14px}
+.info-card h3{color:var(--primary);margin-bottom:10px;font-size:1.25rem}
+.info-card h4{color:var(--primary-light);margin:14px 0 8px;font-size:1.05rem}
+.info-card ul,.info-card ol{margin:6px 0 10px 22px;font-size:.95rem}
+.info-card li{margin-bottom:5px}
 
-.goal-box {
-  background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
-  border-left: 4px solid var(--success);
-  border-radius: 8px;
-  padding: 12px 16px;
-  margin: 12px 0;
-}
-.goal-box h4 { color: var(--success); margin-bottom: 6px; font-size: 0.95rem; }
+.progress{position:fixed;bottom:20px;right:20px;background:var(--primary);color:#fff;padding:10px 18px;border-radius:30px;font-size:.85rem;box-shadow:0 4px 12px rgba(0,0,0,.25);z-index:50}
 
-.indications-box {
-  background: linear-gradient(135deg, #e3f2fd, #e8f4fd);
-  border-left: 4px solid var(--accent);
-  border-radius: 8px;
-  padding: 12px 16px;
-  margin: 12px 0;
-}
-.indications-box h4 { color: var(--accent); margin-bottom: 6px; font-size: 0.95rem; }
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-25px)}to{opacity:1;transform:translateX(0)}}
+@keyframes pulse{0%{opacity:1}50%{opacity:.65}100%{opacity:1}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading{text-align:center;padding:60px 20px;color:var(--text-light);font-size:1.1rem}
+.loading::after{content:'';display:inline-block;width:20px;height:20px;margin-left:10px;border:3px solid var(--border);border-top-color:var(--primary);border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle}
 
-.contraindications-box {
-  background: linear-gradient(135deg, #ffebee, #fff5f5);
-  border-left: 4px solid var(--danger);
-  border-radius: 8px;
-  padding: 12px 16px;
-  margin: 12px 0;
-}
-.contraindications-box h4 { color: var(--danger); margin-bottom: 6px; font-size: 0.95rem; }
+.dialog-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:2000;display:none;justify-content:center;align-items:center;padding:20px}
+.dialog-overlay.active{display:flex;animation:fadeIn .3s ease}
+.dialog-box{background:#fff;border-radius:16px;max-width:520px;width:100%;padding:30px;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:scaleIn .3s ease}
+.dialog-icon{font-size:3rem;text-align:center;margin-bottom:10px}
+.dialog-title{font-size:1.4rem;font-weight:800;text-align:center;margin-bottom:12px}
+.dialog-text{color:var(--text-light);font-size:.95rem;line-height:1.6;margin-bottom:14px}
+.dialog-text code{background:var(--bg);padding:2px 8px;border-radius:4px;font-size:.85rem;color:var(--primary-dark);font-weight:600}
+.dialog-steps{background:var(--bg);border-radius:10px;padding:14px 18px;margin:14px 0;border-left:4px solid var(--warning)}
+.dialog-steps ol{margin-left:20px;font-size:.92rem}
+.dialog-steps li{margin-bottom:6px}
+.dialog-actions{display:flex;gap:10px;margin-top:20px}
+.dialog-btn{flex:1;padding:12px 16px;border:none;border-radius:10px;font-size:.95rem;font-weight:700;cursor:pointer;font-family:inherit;transition:transform .15s,background .2s}
+.dialog-btn:hover{transform:translateY(-2px)}
+.dialog-btn.primary{background:var(--primary);color:#fff}
+.dialog-btn.primary:hover{background:var(--primary-dark)}
+.dialog-btn.secondary{background:var(--bg);color:var(--primary);border:2px solid var(--border)}
 
-.algorithm {
-  background: #fafbfc;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 14px 16px;
-  margin: 12px 0;
-}
-.algorithm h4 { color: var(--primary); margin-bottom: 10px; font-size: 0.95rem; }
-.step {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 10px;
-  align-items: flex-start;
-}
-.step:last-child { margin-bottom: 0; }
-.step-number {
-  background: var(--primary);
-  color: #fff;
-  min-width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  font-size: 0.85rem;
-  flex-shrink: 0;
-}
-.step-content { flex: 1; font-size: 0.92rem; padding-top: 3px; }
+.exam-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:1000;justify-content:center;align-items:center}
+.exam-modal.active{display:flex}
+.exam-content{background:var(--card);width:90%;max-width:820px;max-height:90vh;overflow-y:auto;border-radius:12px;padding:22px;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:slideIn .4s ease}
+.exam-close{position:absolute;top:15px;right:15px;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--text);width:36px;height:36px;border-radius:50%;z-index:10}
+.exam-close:hover{background:var(--bg)}
+.exam-screen{display:none}
+.exam-screen.active{display:block;animation:fadeIn .4s ease}
+.exam-screen h2{color:var(--primary);margin-bottom:15px;text-align:center}
+.tickets-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px;margin:20px 0}
+.ticket-btn{padding:15px 0;background:var(--primary);color:#fff;border:none;border-radius:8px;font-size:1rem;font-weight:bold;cursor:pointer;transition:all .2s;font-family:inherit}
+.ticket-btn:hover{background:var(--primary-dark);transform:scale(1.05)}
+.btn-primary{display:block;width:100%;padding:14px;background:var(--primary);color:#fff;border:none;border-radius:8px;font-size:1.1rem;font-weight:600;cursor:pointer;margin-top:20px;font-family:inherit}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-secondary{display:block;width:100%;padding:12px;background:var(--warning);color:#fff;border:none;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer;margin-top:15px;font-family:inherit}
+.timer{position:sticky;top:0;background:var(--primary);color:#fff;text-align:center;padding:12px;font-size:1.5rem;font-weight:bold;border-radius:8px;margin-bottom:20px;z-index:10;box-shadow:0 2px 5px rgba(0,0,0,.1)}
+.timer.warning{background:var(--warning);animation:pulse 1s infinite}
+.timer.critical{background:var(--danger);animation:pulse .5s infinite}
+.exam-question-block{margin-bottom:20px;background:var(--bg);padding:15px;border-radius:8px;border-left:4px solid var(--primary)}
+.exam-question-block h3{font-size:1rem;margin-bottom:10px;color:var(--primary-dark)}
+.exam-textarea{width:100%;min-height:150px;padding:10px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:.95rem;resize:vertical}
+.result-item{background:var(--bg);padding:15px;border-radius:8px;margin-bottom:15px;border-left:4px solid var(--primary)}
+.result-item h4{color:var(--primary-dark);margin-bottom:8px}
+.result-score{display:inline-block;background:var(--primary);color:#fff;padding:4px 10px;border-radius:20px;font-weight:bold;margin-bottom:8px}
+.result-score.high{background:var(--success)}
+.result-score.medium{background:var(--warning)}
+.result-score.low{background:var(--danger)}
+.result-feedback{font-size:.9rem;color:#555;margin-bottom:8px}
+.result-details summary{color:var(--primary);font-weight:600;padding:5px 0;cursor:pointer}
+.result-details div{margin-top:10px;font-size:.9rem;color:#444;padding:10px;background:#fff;border-radius:6px;border:1px solid var(--border)}
+.total-score{text-align:center;font-size:1.5rem;font-weight:bold;color:var(--primary);margin:20px 0;padding:15px;background:var(--bg);border-radius:8px}
+.exam-rules{background:var(--bg);padding:15px;border-radius:8px;margin-bottom:20px;border-left:4px solid var(--warning)}
+.exam-rules h4{color:var(--warning);margin-bottom:8px}
+.exam-rules ul{margin-left:20px;font-size:.9rem}
 
-.video-placeholder {
-  background: linear-gradient(135deg, #1a1a2e, #16213e);
-  border-radius: 10px;
-  padding: 30px 20px;
-  margin: 12px 0;
-  text-align: center;
-  color: #fff;
-  position: relative;
-  overflow: hidden;
+@media (max-width:900px){.layout{flex-direction:column;padding:10px}aside{width:100%;position:static;max-height:none}}
+@media (max-width:768px){
+  .q-answer table{display:block;width:100%;border:none;box-shadow:none}
+  .q-answer thead{display:none}
+  .q-answer tbody,.q-answer tr,.q-answer td{display:block;width:100%}
+  .q-answer tr{margin-bottom:14px;border:1px solid var(--border);border-radius:8px;background:var(--bg);overflow:hidden}
+  .q-answer td{border:none;border-bottom:1px solid var(--border);padding:10px 12px 10px 45%;position:relative;min-height:40px}
+  .q-answer td:last-child{border-bottom:none}
+  .q-answer td::before{content:attr(data-label);position:absolute;left:12px;top:10px;font-weight:600;color:var(--primary);width:40%;font-size:.85rem}
+  .equipment-box ol,.equipment-box ul{grid-template-columns:1fr}
 }
-.video-placeholder::before {
-  content: '▶';
-  font-size: 3rem;
-  opacity: 0.3;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-}
-.video-placeholder p { position: relative; z-index: 1; font-size: 0.9rem; opacity: 0.9; }
-.video-placeholder a { color: var(--accent); text-decoration: none; font-weight: 600; }
-
-.progress {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  background: var(--primary);
-  color: #fff;
-  padding: 10px 18px;
-  border-radius: 30px;
-  font-size: 0.85rem;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-  z-index: 50;
-}
-
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes slideIn { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
-@keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.7; } 100% { opacity: 1; } }
-@keyframes scaleIn { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
-@keyframes spin { to { transform: rotate(360deg); } }
-
-.loading { text-align: center; padding: 60px 20px; color: var(--text-light); font-size: 1.1rem; }
-.loading::after {
-  content: '';
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-  margin-left: 10px;
-  border: 3px solid var(--border);
-  border-top-color: var(--primary);
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-  vertical-align: middle;
-}
-
-.dialog-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.6);
-  backdrop-filter: blur(4px);
-  z-index: 2000;
-  display: none;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-}
-.dialog-overlay.active { display: flex; animation: fadeIn 0.3s ease; }
-.dialog-box {
-  background: #fff;
-  border-radius: 16px;
-  max-width: 520px;
-  width: 100%;
-  padding: 30px;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-  animation: scaleIn 0.3s ease;
-}
-.dialog-icon { font-size: 3rem; text-align: center; margin-bottom: 10px; }
-.dialog-title { font-size: 1.4rem; font-weight: 800; text-align: center; margin-bottom: 12px; }
-.dialog-text { color: var(--text-light); font-size: 0.95rem; line-height: 1.6; margin-bottom: 14px; }
-.dialog-text code { background: var(--bg); padding: 2px 8px; border-radius: 4px; font-size: 0.85rem; color: var(--primary-dark); font-weight: 600; }
-.dialog-steps { background: var(--bg); border-radius: 10px; padding: 14px 18px; margin: 14px 0; border-left: 4px solid var(--warning); }
-.dialog-steps ol { margin-left: 20px; font-size: 0.92rem; }
-.dialog-steps li { margin-bottom: 6px; }
-.dialog-actions { display: flex; gap: 10px; margin-top: 20px; }
-.dialog-btn {
-  flex: 1;
-  padding: 12px 16px;
-  border: none;
-  border-radius: 10px;
-  font-size: 0.95rem;
-  font-weight: 700;
-  cursor: pointer;
-  font-family: inherit;
-  transition: transform 0.15s, background 0.2s;
-}
-.dialog-btn:hover { transform: translateY(-2px); }
-.dialog-btn.primary { background: var(--primary); color: #fff; }
-.dialog-btn.primary:hover { background: var(--primary-dark); }
-.dialog-btn.secondary { background: var(--bg); color: var(--primary); border: 2px solid var(--border); }
-
-.exam-modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.85);
-  z-index: 1000;
-  justify-content: center;
-  align-items: center;
-}
-.exam-modal.active { display: flex; }
-.exam-content {
-  background: var(--card);
-  width: 90%;
-  max-width: 800px;
-  max-height: 90vh;
-  overflow-y: auto;
-  border-radius: 12px;
-  padding: 20px;
-  position: relative;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-  animation: slideIn 0.4s ease;
-}
-.exam-close {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  background: none;
-  border: none;
-  font-size: 1.5rem;
-  cursor: pointer;
-  color: var(--text);
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  z-index: 10;
-}
-.exam-close:hover { background: var(--bg); }
-.exam-screen { display: none; }
-.exam-screen.active { display: block; animation: fadeIn 0.4s ease; }
-.exam-screen h2 { color: var(--primary); margin-bottom: 15px; text-align: center; }
-.tickets-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 10px; margin: 20px 0; }
-.ticket-btn {
-  padding: 15px 0;
-  background: var(--primary);
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  font-size: 1rem;
-  font-weight: bold;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-.ticket-btn:hover { background: var(--primary-dark); transform: scale(1.05); }
-.btn-primary {
-  display: block;
-  width: 100%;
-  padding: 14px;
-  background: var(--primary);
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  font-size: 1.1rem;
-  font-weight: 600;
-  cursor: pointer;
-  margin-top: 20px;
-}
-.btn-primary:hover { background: var(--primary-dark); }
-.btn-secondary {
-  display: block;
-  width: 100%;
-  padding: 12px;
-  background: var(--warning);
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  margin-top: 15px;
-}
-.timer {
-  position: sticky;
-  top: 0;
-  background: var(--primary);
-  color: #fff;
-  text-align: center;
-  padding: 12px;
-  font-size: 1.5rem;
-  font-weight: bold;
-  border-radius: 8px;
-  margin-bottom: 20px;
-  z-index: 10;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-}
-.timer.warning { background: var(--warning); animation: pulse 1s infinite; }
-.timer.critical { background: var(--danger); animation: pulse 0.5s infinite; }
-.exam-question-block {
-  margin-bottom: 20px;
-  background: var(--bg);
-  padding: 15px;
-  border-radius: 8px;
-  border-left: 4px solid var(--primary);
-}
-.exam-question-block h3 { font-size: 1rem; margin-bottom: 10px; color: var(--primary-dark); }
-.exam-textarea {
-  width: 100%;
-  min-height: 150px;
-  padding: 10px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  font-family: inherit;
-  font-size: 0.95rem;
-  resize: vertical;
-}
-.result-item {
-  background: var(--bg);
-  padding: 15px;
-  border-radius: 8px;
-  margin-bottom: 15px;
-  border-left: 4px solid var(--primary);
-}
-.result-item h4 { color: var(--primary-dark); margin-bottom: 8px; }
-.result-score {
-  display: inline-block;
-  background: var(--primary);
-  color: #fff;
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-weight: bold;
-  margin-bottom: 8px;
-}
-.result-score.high { background: var(--success); }
-.result-score.medium { background: var(--warning); }
-.result-score.low { background: var(--danger); }
-.result-feedback { font-size: 0.9rem; color: #555; margin-bottom: 8px; }
-.result-details summary { color: var(--primary); font-weight: 600; padding: 5px 0; cursor: pointer; }
-.result-details div {
-  margin-top: 10px;
-  font-size: 0.9rem;
-  color: #444;
-  padding: 10px;
-  background: #fff;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-}
-.total-score {
-  text-align: center;
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: var(--primary);
-  margin: 20px 0;
-  padding: 15px;
-  background: var(--bg);
-  border-radius: 8px;
-}
-.exam-rules {
-  background: var(--bg);
-  padding: 15px;
-  border-radius: 8px;
-  margin-bottom: 20px;
-  border-left: 4px solid var(--warning);
-}
-.exam-rules h4 { color: var(--warning); margin-bottom: 8px; }
-.exam-rules ul { margin-left: 20px; font-size: 0.9rem; }
-
-@media (max-width: 900px) {
-  .layout { flex-direction: column; padding: 10px; }
-  aside { width: 100%; position: static; max-height: none; }
-}
-@media (max-width: 768px) {
-  .q-answer table { display: block; width: 100%; border: none; }
-  .q-answer thead { display: none; }
-  .q-answer tbody { display: block; }
-  .q-answer tr { display: block; margin-bottom: 15px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
-  .q-answer td { display: block; border: none; border-bottom: 1px solid var(--border); padding: 10px 12px; text-align: left; position: relative; padding-left: 45%; min-height: 40px; }
-  .q-answer td:last-child { border-bottom: none; }
-  .q-answer td::before { content: attr(data-label); position: absolute; left: 12px; top: 10px; font-weight: 600; color: var(--primary); width: 40%; font-size: 0.85rem; }
-}
-@media (max-width: 600px) {
-  header h1 { font-size: 1.2rem; }
-  .exam-content { width: 100%; height: 100%; max-height: 100%; border-radius: 0; padding: 15px; }
-  .tickets-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  .dialog-actions { flex-direction: column; }
-}
-
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+@media (max-width:600px){header h1{font-size:1.2rem}.exam-content{width:100%;height:100%;max-height:100%;border-radius:0;padding:15px}.tickets-grid{grid-template-columns:repeat(4,1fr);gap:8px}.dialog-actions{flex-direction:column}}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-thumb{background:var(--primary);border-radius:4px}
 </style>
 </head>
 <body>
 
 <header>
   <h1>🏥 Сестринское дело и манипуляционная техника</h1>
-  <p>II курс · Пинский ГМК · 2026/2027 учебный год</p>
+  <p>Пинский государственный медицинский колледж · II курс · 2026/2027 учебный год</p>
   <div class="nav-tabs">
+    <button class="nav-tab" data-tab="home">🏠 Главная</button>
     <button class="nav-tab active" data-tab="theory">📚 Теория</button>
     <button class="nav-tab" data-tab="practice">🔬 Практика</button>
     <button class="nav-tab" data-tab="norms">📜 НПА</button>
@@ -603,10 +220,10 @@ main { flex: 1; min-width: 0; }
 <div id="errorDialog" class="dialog-overlay">
   <div class="dialog-box">
     <div class="dialog-icon">⚠️</div>
-    <div class="dialog-title">Файл с вопросами не найден</div>
+    <div class="dialog-title">Файлы с вопросами не найдены</div>
     <div class="dialog-text">Сайт искал файлы: <code id="fileList"></code></div>
     <div class="dialog-steps"><ol>
-      <li>Файл не загружен в репозиторий GitHub</li>
+      <li>Файлы не загружены в репозиторий GitHub</li>
       <li>Имя файла отличается (регистр букв важен!)</li>
       <li>GitHub Pages ещё не обновился — подождите 1–2 минуты</li>
       <li>Вы открыли HTML локально через <code>file://</code> — браузер блокирует загрузку</li>
@@ -624,7 +241,7 @@ main { flex: 1; min-width: 0; }
     <div id="screenSelect" class="exam-screen active">
       <h2>🎓 Экзаменационная проверка</h2>
       <div class="exam-rules"><h4>📋 Правила:</h4><ul>
-        <li>34 билета, в каждом — 3 случайных вопроса</li>
+        <li>34 билета, в каждом — 3 случайных вопроса из загруженных файлов</li>
         <li>Время: 30 минут</li>
         <li>Оценка по 10-балльной шкале за каждый ответ</li>
         <li>После завершения — разбор с эталонными ответами</li>
@@ -647,10 +264,15 @@ main { flex: 1; min-width: 0; }
 </div>
 
 <script>
-/* ================= ПАРСЕР ТЕОРИИ ================= */
+/* ============================================================
+   ПАРСЕР ТЕОРИИ:  ВОПРОС N. ... / Раздел: ... / Ответ: ...
+   ============================================================ */
 function parseTheory(text){
+  let blocks = text.split(/\n={3,}\n/);
+  if(!blocks.some(b=>/^\s*(?:ВОПРОС|Вопрос)\s+\d+/.test(b.trim())))
+    blocks = text.split(/(?=^\s*(?:ВОПРОС|Вопрос)\s+\d+)/m);
   const qs=[];
-  text.split(/\n={3,}\n/).forEach(block=>{
+  blocks.forEach(block=>{
     block=block.trim(); if(!block) return;
     const m=block.match(/^(?:ВОПРОС|Вопрос)\s+(\d+)[\.\s]+(.+?)(?:\n|$)/);
     if(!m) return;
@@ -670,24 +292,28 @@ function parseTheory(text){
   return qs;
 }
 
-/* ================= ПАРСЕР ПРАКТИКИ (построчный сканер) ================= */
+/* ============================================================
+   ПАРСЕР ПРАКТИКИ: ПРАКТИЧЕСКОЕ ЗАДАНИЕ N. + именованные блоки
+   ============================================================ */
 const SEC_INLINE=[
-  ['goal',            /^(?:Цель)\s*[:\-—]?\s*(.*)$/i],
-  ['indications',     /^(?:Показания)\s*[:\-—]?\s*(.*)$/i],
-  ['contraindications',/^(?:Противопоказания)\s*[:\-—]?\s*(.*)$/i],
-  ['video',           /^(?:Видео|Video)\s*[:\-—]?\s*(.*)$/i],
+  ['goal',              /^(?:Цель)\s*[:\-—]?\s*(.*)$/i],
+  ['indications',       /^(?:Показания)\s*[:\-—]?\s*(.*)$/i],
+  ['contraindications', /^(?:Противопоказания)\s*[:\-—]?\s*(.*)$/i],
+  ['video',             /^(?:Видео|Video)\s*[:\-—]?\s*(.*)$/i],
 ];
 const SEC_HEADER=[
-  ['equipment',  /^(?:Что накрыть|Накрыть на столик|Оснащение)/i],
+  ['equipment',  /^(?:Что накрыть|Накрыть на сто|Оснащение)/i],
   ['containers', /^(?:Куда и в какие|Контейнеры|Отходы)/i],
-  ['algorithm',  /^(?:Алгоритм|Ход манипуляции|Алгоритм выполнения)/i],
+  ['algorithm',  /^(?:Алгоритм|Ход манипуляции)/i],
 ];
-
 function parsePractice(text){
+  let blocks = text.split(/\n={3,}\n/);
+  if(!blocks.some(b=>/^\s*(?:ПРАКТИЧЕСКОЕ|Практическое)\s+ЗАДАНИЕ\s+\d+/i.test(b.trim())))
+    blocks = text.split(/(?=^\s*(?:ПРАКТИЧЕСКОЕ|Практическое)\s+ЗАДАНИЕ\s+\d+)/mi);
   const qs=[];
-  text.split(/\n={3,}\n/).forEach(block=>{
+  blocks.forEach(block=>{
     block=block.trim(); if(!block) return;
-    const m=block.match(/^(?:ПРАКТИЧЕСКОЕ ЗАДАНИЕ|Практическое задание)\s+(\d+)[\.\s]+(.+?)(?:\n|$)/i);
+    const m=block.match(/^(?:ПРАКТИЧЕСКОЕ|Практическое)\s+ЗАДАНИЕ\s+(\d+)[\.\s]+(.+?)(?:\n|$)/i);
     if(!m) return;
     const num=+m[1], title=m[2].trim();
     const lines=block.split(/\r?\n/);
@@ -708,9 +334,9 @@ function parsePractice(text){
       sec[cur]+=(sec[cur]?'\n':'')+t;
     }
     const q={num,title,section:sectionForPracticeNum(num),type:'practice',
-      goal:sec.goal, indications:sec.indications, contraindications:sec.contraindications,
-      equipment:sec.equipment, containers:sec.containers, algorithm:sec.algorithm,
-      video:sec.video, main:sec.main};
+      goal:sec.goal,indications:sec.indications,contraindications:sec.contraindications,
+      equipment:sec.equipment,containers:sec.containers,algorithm:sec.algorithm,
+      video:sec.video,main:sec.main};
     q.goalHtml=sec.goal?formatAnswer(sec.goal):'';
     q.indicationsHtml=sec.indications?formatAnswer(sec.indications):'';
     q.contraindicationsHtml=sec.contraindications?formatAnswer(sec.contraindications):'';
@@ -743,7 +369,30 @@ function sectionForPracticeNum(n){
   return 'Неотложная помощь и повязки';
 }
 
-/* ================= ФОРМАТТЕР ТЕКСТА ================= */
+/* ============================================================
+   СТРОЧНОЕ ВЫДЕЛЕНИЕ: **жирный**, *курсив*, <b>, <i>
+   ============================================================ */
+function renderInline(s){
+  let t=escapeHtml(s);
+  t=t.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+  t=t.replace(/__([^_]+)__/g,'<strong>$1</strong>');
+  t=t.replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<em>$2</em>');
+  t=t.replace(/&lt;b&gt;/g,'<b>').replace(/&lt;\/b&gt;/g,'</b>');
+  t=t.replace(/&lt;i&gt;/g,'<i>').replace(/&lt;\/i&gt;/g,'</i>');
+  t=t.replace(/&lt;code&gt;/g,'<code>').replace(/&lt;\/code&gt;/g,'</code>');
+  return t;
+}
+/* строка-подзаголовок: короткая, заканчивается на ":", не список/таблица */
+function isSubhead(line){
+  if(/^[•\-\*\d]/.test(line)) return false;
+  if(line.includes('|')) return false;
+  return /^[А-ЯЁA-Z«"][^:]{2,70}:$/.test(line);
+}
+function isKeyHead(line){ return /ключевые\s+понятия|основные\s+понятия|определение/i.test(line); }
+
+/* ============================================================
+   ФОРМАТТЕР ОБЫЧНОГО ТЕКСТА (таблицы, списки, подзаголовки)
+   ============================================================ */
 function formatAnswer(text){
   if(!text) return '';
   const tokens=[];
@@ -760,31 +409,40 @@ function formatAnswer(text){
     if(/^\d{1,3}[\.\)]\s+/.test(line)){
       const items=[]; while(i<lines.length){const l=lines[i].trim();
         if(/^\d{1,3}[\.\)]\s+/.test(l)){items.push(l.replace(/^\d{1,3}[\.\)]\s+/,''));i++;}else break;}
-      out+='<ol>'+items.map(t=>`<li>${escapeHtml(t)}</li>`).join('')+'</ol>'; continue;
+      out+='<ol>'+items.map(t=>`<li>${renderInline(t)}</li>`).join('')+'</ol>'; continue;
     }
     if(/^[•\-\*]\s+/.test(line)){
       const items=[]; while(i<lines.length){const l=lines[i].trim();
         if(/^[•\-\*]\s+/.test(l)){items.push(l.replace(/^[•\-\*]\s+/,''));i++;}else break;}
-      out+='<ul>'+items.map(t=>`<li>${escapeHtml(t)}</li>`).join('')+'</ul>'; continue;
+      out+='<ul>'+items.map(t=>`<li>${renderInline(t)}</li>`).join('')+'</ul>'; continue;
+    }
+    if(isSubhead(line)){
+      out+=`<h4 class="${isKeyHead(line)?'subhead-key':'subhead'}">${renderInline(line)}</h4>`; i++; continue;
     }
     const para=[line]; i++;
     while(i<lines.length){const l=lines[i].trim();
-      if(!l||/^\u0001\d+\u0001$/.test(l)||l.includes('|')||/^[•\-\*]\s+/.test(l)||/^\d{1,3}[\.\)]\s+/.test(l))break;
+      if(!l||/^\u0001\d+\u0001$/.test(l)||l.includes('|')||/^[•\-\*]\s+/.test(l)||/^\d{1,3}[\.\)]\s+/.test(l)||isSubhead(l))break;
       para.push(l); i++;}
-    out+=`<p>${escapeHtml(para.join('\n')).replace(/\n/g,'<br>')}</p>`;
+    out+=`<p>${para.map(renderInline).join('<br>')}</p>`;
   }
   return out;
 }
 
+/* ============================================================
+   ФОРМАТТЕР АЛГОРИТМА: шаги + этапы (ПОДГОТОВИТЕЛЬНЫЙ/ОСНОВНОЙ/...)
+   ============================================================ */
 function formatAlgorithm(text){
   if(!text) return '';
   let out='';
   text.split(/\r?\n/).forEach(l=>{
     const t=l.trim(); if(!t) return;
-    const m=t.match(/^(\d{1,3})[\.\)]\s+(.*)$/);
-    if(m) out+=`<div class="step"><div class="step-number">${m[1]}</div><div class="step-content">${escapeHtml(m[2])}</div></div>`;
-    else if(/^[•\-\*]\s+/.test(t)) out+=`<div class="step"><div class="step-number">•</div><div class="step-content">${escapeHtml(t.replace(/^[•\-\*]\s+/,''))}</div></div>`;
-    else out+=`<p>${escapeHtml(t)}</p>`;
+    if(/^(ПОДГОТОВИТЕЛЬНЫЙ|ОСНОВНОЙ|ЗАКЛЮЧИТЕЛЬНЫЙ)\s+ЭТАП/i.test(t)){
+      out+=`<h5>${renderInline(t)}</h5>`; return;
+    }
+    const m=t.match(/^(\d{1,3}(?:\.\d+)*[\.\)])\s+(.*)$/);
+    if(m) out+=`<div class="step"><div class="step-number">${m[1].replace(/[.)]/g,'')}</div><div class="step-content">${renderInline(m[2])}</div></div>`;
+    else if(/^[•\-\*]\s+/.test(t)) out+=`<div class="step"><div class="step-number">•</div><div class="step-content">${renderInline(t.replace(/^[•\-\*]\s+/,''))}</div></div>`;
+    else out+=`<p>${renderInline(t)}</p>`;
   });
   return out;
 }
@@ -793,43 +451,48 @@ function buildTable(title,body){return rowsToTable(title,body.split('\n').map(l=
 function rowsToTable(title,rows){
   if(!rows.length) return '';
   let html='<table>';
-  if(title) html+=`<caption style="caption-side:top;text-align:left;font-weight:600;color:var(--primary-dark);padding:6px 0;font-size:.9rem">${escapeHtml(title)}</caption>`;
-  html+='<thead><tr>'+rows[0].split('|').map(c=>`<th>${escapeHtml(c.trim())}</th>`).join('')+'</tr></thead><tbody>';
-  for(let r=1;r<rows.length;r++) html+='<tr>'+rows[r].split('|').map(c=>`<td>${escapeHtml(c.trim())}</td>`).join('')+'</tr>';
+  if(title) html+=`<caption>${escapeHtml(title)}</caption>`;
+  html+='<thead><tr>'+rows[0].split('|').map(c=>`<th>${renderInline(c.trim())}</th>`).join('')+'</tr></thead><tbody>';
+  for(let r=1;r<rows.length;r++) html+='<tr>'+rows[r].split('|').map(c=>`<td>${renderInline(c.trim())}</td>`).join('')+'</tr>';
   return html+'</tbody></table>';
 }
 function escapeHtml(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
 
-/* ================= АВТОЗАГРУЗКА ================= */
-const FILE_CANDIDATES=['theory.txt','practice.txt'];
+/* ============================================================
+   АВТОЗАГРУЗКА ФАЙЛОВ С GITHUB
+   ============================================================ */
 async function loadQuestions(){
   let all=[],ok=false;
-  for(const name of FILE_CANDIDATES){
+  for(const name of ['theory.txt','practice.txt']){
     try{
       const res=await fetch('./'+name); if(!res.ok) continue;
       const text=await res.text(); if(!text.trim()) continue;
-      const qs=/ПРАКТИЧЕСКОЕ ЗАДАНИЕ/i.test(text)?parsePractice(text):parseTheory(text);
+      const qs=/ЗАДАНИЕ\s+\d+/i.test(text)?parsePractice(text):parseTheory(text);
       if(qs.length){all=all.concat(qs);ok=true;}
     }catch(e){}
   }
   if(ok) renderAll(all);
-  else{document.getElementById('fileList').textContent=FILE_CANDIDATES.join(', ');
+  else{document.getElementById('fileList').textContent='theory.txt, practice.txt';
     document.getElementById('mainContent').innerHTML='';showErrorDialog();}
 }
 function showErrorDialog(){document.getElementById('errorDialog').classList.add('active');}
 function closeErrorDialog(){document.getElementById('errorDialog').classList.remove('active');}
 
-/* ================= РЕНДЕР ================= */
+/* ============================================================
+   РЕНДЕР + ВКЛАДКИ
+   ============================================================ */
 let allQuestions=[],currentTab='theory';
 function renderAll(q){allQuestions=q;renderTab(currentTab);}
 function renderTab(tab){
   currentTab=tab;
   const main=document.getElementById('mainContent'),side=document.getElementById('sidebarContent');
   main.innerHTML='';side.innerHTML='';
+  if(tab==='home'){renderHome(main,side);return;}
   if(tab==='norms'){main.innerHTML='<div class="section-title">📜 Нормативные правовые акты РБ</div>'+buildNormsSection();
+    side.innerHTML='<p style="color:var(--text-light);font-size:.85rem">Справочный раздел</p>';
     document.getElementById('progress').textContent='НПА';return;}
   const list=allQuestions.filter(q=>q.type===tab);
-  if(!list.length){main.innerHTML='<div class="loading">Нет данных для раздела «'+tab+'»</div>';return;}
+  if(!list.length){main.innerHTML='<div class="loading">Нет данных для раздела «'+tab+'» — проверьте файл</div>';return;}
   const map={};let c=1;
   list.forEach(q=>{(map[q.section]=map[q.section]||{id:'s'+c++,name:q.section,qs:[]}).qs.push(q);});
   Object.values(map).forEach(sec=>{
@@ -837,37 +500,78 @@ function renderTab(tab){
     const t=document.createElement('div');t.className='section-title';t.id=sec.id;t.textContent=a.textContent;main.appendChild(t);
     sec.qs.forEach(q=>main.appendChild(buildQuestionCard(q)));
   });
-  document.getElementById('progress').textContent=list.length+' вопросов';
+  document.getElementById('progress').textContent=list.length+' '+(tab==='theory'?'вопросов':'заданий');
+  bindCards();
+}
+function renderHome(main,side){
+  const th=allQuestions.filter(q=>q.type==='theory').length;
+  const pr=allQuestions.filter(q=>q.type==='practice').length;
+  side.innerHTML='<p style="color:var(--text-light);font-size:.85rem">Выберите раздел в шапке сайта</p>';
+  main.innerHTML=`
+    <div class="hero"><h2>Добро пожаловать!</h2>
+      <p>Полный материал для подготовки к экзамену по СД и МТ — весь контент подгружается из файлов GitHub</p>
+      <div class="stats">
+        <div class="stat-card"><div class="stat-number">${th||'—'}</div><div class="stat-label">Теоретических вопросов</div></div>
+        <div class="stat-card"><div class="stat-number">${pr||'—'}</div><div class="stat-label">Практических заданий</div></div>
+        <div class="stat-card"><div class="stat-number">34</div><div class="stat-label">Экзаменационных билета</div></div>
+      </div>
+    </div>
+    <div class="info-card"><h3>📖 О курсе</h3>
+      <p>Ресурс содержит полный материал для подготовки к экзамену по учебному предмету «Сестринское дело и манипуляционная техника» для студентов II курса специальности 5-04-0911-05 «Сестринское дело» (Пинский ГМК, 2026/2027).</p>
+      <h4>Структура экзамена</h4>
+      <ul><li><strong>Теория:</strong> перечень теоретических вопросов с полными ответами</li>
+      <li><strong>Практика:</strong> манипуляции с оснащением, контейнерами и пошаговыми алгоритмами</li>
+      <li><strong>НПА:</strong> нормативные правовые акты Республики Беларусь</li></ul>
+      <h4>Как пользоваться</h4>
+      <ol><li>Выберите раздел в шапке сайта</li><li>Используйте поиск по вопросам и ответам</li>
+      <li>Нажмите на карточку, чтобы раскрыть ответ</li><li>Проверяйте знания в режиме «Экзамен»</li></ol>
+    </div>`;
+  document.getElementById('progress').textContent=(th+pr)+' материалов';
+}
+function buildQuestionCard(q){
+  const card=document.createElement('div');card.className='q-card';card.dataset.num=q.num;
+  let body='';
+  if(q.type==='practice'){
+    if(q.goalHtml) body+=`<div class="goal-box"><h4>🎯 Цель:</h4>${q.goalHtml}</div>`;
+    if(q.indicationsHtml) body+=`<div class="indications-box"><h4>✅ Показания:</h4>${q.indicationsHtml}</div>`;
+    if(q.contraindicationsHtml) body+=`<div class="contraindications-box"><h4>🚫 Противопоказания:</h4>${q.contraindicationsHtml}</div>`;
+    if(q.equipmentHtml) body+=`<div class="equipment-box"><h4>🧰 Что накрыть на манипуляционный стол:</h4>${q.equipmentHtml}</div>`;
+    if(q.algorithmHtml) body+=`<div class="algorithm"><h4>📋 Алгоритм выполнения:</h4>${q.algorithmHtml}</div>`;
+    if(q.containersHtml) body+=`<div class="containers-box"><h4>🗑️ Куда и в какие контейнеры сложить:</h4>${q.containersHtml}</div>`;
+    if(q.video){
+      if(/https?:\/\//i.test(q.video)) body+=`<div class="video-placeholder"><p>📹 Видео-материал: <a href="${q.video}" target="_blank" rel="noopener">Открыть видео</a></p></div>`;
+      else body+=`<div class="video-placeholder"><p>🎬 Видео-материал будет добавлен позже</p></div>`;
+    }
+    if(q.mainHtml) body+=`<div class="main-answer">${q.mainHtml}</div>`;
+  } else {
+    body=q.answerHtml||'<p><em>Ответ отсутствует</em></p>';
+  }
+  card.innerHTML=`<div class="q-header"><span class="q-number">${q.num}</span><span class="q-title">${renderInline(q.title)}</span><span class="q-toggle">+</span></div><div class="q-answer">${body}</div>`;
+  return card;
+}
+function bindCards(){
   document.querySelectorAll('.q-header').forEach(h=>h.onclick=()=>h.parentElement.classList.toggle('open'));
   document.querySelectorAll('.q-answer table').forEach(tb=>{
     const hs=[...tb.querySelectorAll('thead th')].map(th=>th.textContent.trim());
     tb.querySelectorAll('tbody tr').forEach(r=>r.querySelectorAll('td').forEach((td,i)=>hs[i]&&td.setAttribute('data-label',hs[i])));
   });
 }
-function buildQuestionCard(q){
-  const card=document.createElement('div');card.className='q-card';card.dataset.num=q.num;
-  let body='';
-  if(q.type==='practice'){
-    if(q.goalHtml)            body+=`<div class="goal-box"><h4>🎯 Цель:</h4>${q.goalHtml}</div>`;
-    if(q.indicationsHtml)     body+=`<div class="indications-box"><h4>✅ Показания:</h4>${q.indicationsHtml}</div>`;
-    if(q.contraindicationsHtml)body+=`<div class="contraindications-box"><h4>🚫 Противопоказания:</h4>${q.contraindicationsHtml}</div>`;
-    if(q.equipmentHtml)       body+=`<div class="equipment-box"><h4>🧰 Что накрыть на манипуляционный стол:</h4>${q.equipmentHtml}</div>`;
-    if(q.algorithmHtml)       body+=`<div class="algorithm"><h4>📋 Алгоритм выполнения:</h4>${q.algorithmHtml}</div>`;
-    if(q.containersHtml)      body+=`<div class="containers-box"><h4>🗑️ Куда и в какие контейнеры сложить:</h4>${q.containersHtml}</div>`;
-    if(q.video)               body+=`<div class="video-placeholder"><p>📹 Видео: <a href="${q.video}" target="_blank">Открыть</a></p></div>`;
-    if(q.mainHtml)            body+=`<div class="main-answer">${q.mainHtml}</div>`;
-  } else {
-    body=q.answerHtml||'<p><em>Ответ отсутствует</em></p>';
-  }
-  card.innerHTML=`<div class="q-header"><span class="q-number">${q.num}</span><span class="q-title">${escapeHtml(q.title)}</span><span class="q-toggle">+</span></div><div class="q-answer">${body}</div>`;
-  return card;
-}
-function buildNormsSection(){return `<div class="card" style="background:var(--card);padding:20px;border-radius:10px;box-shadow:var(--shadow)"><h3 style="color:var(--primary);margin-bottom:12px">Основные НПА РБ</h3><table><tr><th>№</th><th>Вид</th><th>Номер</th><th>Дата</th><th>Название</th></tr><tr><td>1</td><td>Закон РБ</td><td>2435-XII</td><td>18.06.1993</td><td>«О здравоохранении»</td></tr><tr><td>2</td><td>Закон РБ</td><td>340-З</td><td>07.01.2012</td><td>«О сан-эпид благополучии населения»</td></tr><tr><td>3</td><td>Пост. МЗ РБ</td><td>73</td><td>05.07.2017</td><td>СанПиН к организациям, оказывающим медпомощь</td></tr><tr><td>4</td><td>Приказ МЗ РБ</td><td>1065</td><td>02.08.2024</td><td>Дезинфекция, ПСО и стерилизация МИ</td></tr><tr><td>5</td><td>Пост. МЗ РБ</td><td>137/44</td><td>02.09.2024</td><td>Порядок обращения с медотходами</td></tr><tr><td>6</td><td>Пост. МЗ РБ</td><td>106</td><td>21.11.2019</td><td>Организация диетического питания</td></tr></table></div>`;}
+function buildNormsSection(){return `<div class="info-card"><h3>Основные НПА Республики Беларусь</h3>
+  <table><thead><tr><th>№</th><th>Вид</th><th>Номер</th><th>Дата</th><th>Название</th></tr></thead><tbody>
+  <tr><td>1</td><td>Закон РБ</td><td>2435-XII</td><td>18.06.1993</td><td>«О здравоохранении»</td></tr>
+  <tr><td>2</td><td>Закон РБ</td><td>340-З</td><td>07.01.2012</td><td>«О санитарно-эпидемиологическом благополучии населения»</td></tr>
+  <tr><td>3</td><td>Пост. МЗ РБ</td><td>73</td><td>05.07.2017</td><td>СанПиН к организациям, оказывающим медицинскую помощь</td></tr>
+  <tr><td>4</td><td>Приказ МЗ РБ</td><td>1065</td><td>02.08.2024</td><td>Дезинфекция, ПСО и стерилизация медицинских изделий</td></tr>
+  <tr><td>5</td><td>Пост. МЗ РБ</td><td>137/44</td><td>02.09.2024</td><td>Порядок обращения с медицинскими отходами</td></tr>
+  <tr><td>6</td><td>Пост. МЗ РБ</td><td>106</td><td>21.11.2019</td><td>Организация диетического питания</td></tr>
+  <tr><td>7</td><td>Пост. МЗ РБ</td><td>41</td><td>01.03.2024</td><td>Профилактика ПВГ и ВИЧ-инфекции</td></tr>
+  </tbody></table></div>`;}
 
 document.querySelectorAll('.nav-tab').forEach(t=>t.onclick=()=>{
   document.querySelectorAll('.nav-tab').forEach(x=>x.classList.remove('active'));
   t.classList.add('active');renderTab(t.dataset.tab);});
 
+/* ================= ПОИСК ================= */
 document.getElementById('searchInput').addEventListener('input',e=>{
   const q=e.target.value.toLowerCase().trim();
   document.querySelectorAll('.q-card').forEach(card=>{
@@ -880,11 +584,12 @@ document.getElementById('searchInput').addEventListener('input',e=>{
     sec.style.display=vis?'':'none';});
 });
 
+/* ================= РУЧНАЯ ЗАГРУЗКА ФАЙЛА ================= */
 document.getElementById('fileInput').addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f) return;
   const r=new FileReader();
   r.onload=ev=>{const t=ev.target.result;
-    const qs=/ПРАКТИЧЕСКОЕ ЗАДАНИЕ/i.test(t)?parsePractice(t):parseTheory(t);
+    const qs=/ЗАДАНИЕ\s+\d+/i.test(t)?parsePractice(t):parseTheory(t);
     allQuestions=allQuestions.concat(qs);renderTab(currentTab);};
   r.readAsText(f,'UTF-8');});
 
