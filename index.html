@@ -6,10 +6,10 @@
 <title>Сестринское дело и манипуляционная техника | II курс | Пинский ГМК 2026/2027</title>
 <style>
 :root{
-  --primary:#1a3d5c; --primary-dark:#0f2a42; --primary-light:#2c5f8a;
-  --accent:#4a90d9; --bg:#f5f7fa; --card:#fff; --text:#2c3e50; --text-light:#5a6c7d;
-  --border:#e1e8ed; --shadow:0 2px 8px rgba(0,0,0,.08); --shadow-hover:0 4px 16px rgba(0,0,0,.12);
-  --success:#27ae60; --warning:#f39c12; --danger:#e74c3c; --info:#3498db;
+  --primary:#1a3d5c;--primary-dark:#0f2a42;--primary-light:#2c5f8a;
+  --accent:#4a90d9;--bg:#f5f7fa;--card:#fff;--text:#2c3e50;--text-light:#5a6c7d;
+  --border:#e1e8ed;--shadow:0 2px 8px rgba(0,0,0,.08);--shadow-hover:0 4px 16px rgba(0,0,0,.12);
+  --success:#27ae60;--warning:#f39c12;--danger:#e74c3c;--info:#3498db;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -51,7 +51,6 @@ main{flex:1;min-width:0}
 .q-answer{max-height:0;overflow:hidden;transition:max-height .5s ease,padding .3s ease;padding:0 20px;border-top:1px solid var(--border)}
 .q-card.open .q-answer{max-height:200000px;padding:18px 20px}
 
-/* ===== ТИПОГРАФИКА ОТВЕТА ===== */
 .q-answer p{margin-bottom:12px;font-size:.97rem}
 .q-answer .subhead{color:var(--primary);font-size:1.08rem;font-weight:700;margin:18px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--border)}
 .q-answer .subhead-key{color:#b7791f;background:#fff8e1;border-left:4px solid var(--warning);padding:8px 14px;border-radius:6px;margin:18px 0 8px;font-size:1.05rem;font-weight:700}
@@ -66,7 +65,6 @@ main{flex:1;min-width:0}
 .q-answer tr:hover td{background:#f8fafc}
 .q-answer caption{caption-side:top;text-align:left;font-weight:700;color:var(--primary-dark);padding:8px 0;font-size:.95rem}
 
-/* ===== СПЕЦБЛОКИ ПРАКТИКИ ===== */
 .goal-box{background:linear-gradient(135deg,#e8f5e9,#f1f8e9);border-left:4px solid var(--success);border-radius:8px;padding:12px 16px;margin:12px 0}
 .goal-box h4{color:var(--success);margin-bottom:6px;font-size:.98rem}
 .indications-box{background:linear-gradient(135deg,#e3f2fd,#e8f4fd);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;margin:12px 0}
@@ -95,12 +93,13 @@ main{flex:1;min-width:0}
 .step-content{flex:1;font-size:.93rem;padding-top:4px}
 .step-content strong{color:var(--primary-dark)}
 
-.video-placeholder{background:linear-gradient(135deg,#1a1a2e,#16213e);border-radius:10px;padding:26px 20px;margin:12px 0;text-align:center;color:#fff;position:relative;overflow:hidden}
+.video-embed{position:relative;width:100%;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;margin:14px 0;background:#000;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.video-embed iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.video-placeholder{background:linear-gradient(135deg,#1a1a2e,#16213e);border-radius:10px;padding:26px 20px;margin:14px 0;text-align:center;color:#fff;position:relative;overflow:hidden}
 .video-placeholder::before{content:'▶';font-size:2.6rem;opacity:.35;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
 .video-placeholder p{position:relative;z-index:1;font-size:.92rem;opacity:.95}
 .video-placeholder a{color:var(--accent);text-decoration:none;font-weight:700}
 
-/* ===== ГЛАВНАЯ ===== */
 .hero{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-light) 100%);color:#fff;padding:34px 22px;border-radius:15px;margin-bottom:20px;text-align:center;box-shadow:var(--shadow)}
 .hero h2{font-size:2rem;margin-bottom:8px}
 .hero p{opacity:.92;font-size:1.05rem}
@@ -265,7 +264,83 @@ main{flex:1;min-width:0}
 
 <script>
 /* ============================================================
-   ПАРСЕР ТЕОРИИ:  ВОПРОС N. ... / Раздел: ... / Ответ: ...
+   🎬 СЛОВАРЬ ВИДЕО-ССЫЛОК ДЛЯ ПРАКТИЧЕСКИХ ЗАДАНИЙ
+   Ключ: номер задания, Значение: ссылка на видео
+   ============================================================ */
+const PRACTICE_VIDEOS = {
+  1:  'https://www.youtube.com/watch?v=_JwVUzKjdxM',
+  2:  'https://www.youtube.com/watch?v=O_cUUccG4Dg',
+  3:  'https://www.youtube.com/watch?v=_qlzJQe5VX0',
+  4:  'https://www.youtube.com/watch?v=yzjMyDqo1ZM',
+  5:  'https://www.youtube.com/watch?v=O_cUUccG4Dg',
+  6:  'https://www.youtube.com/watch?v=9EBj-7JvScg',
+  7:  'https://www.youtube.com/watch?v=TVKvB_ALj8k',
+  8:  'https://www.youtube.com/watch?v=gWEOkO8m1mA',
+  9:  'https://www.youtube.com/watch?v=EbpG2z8VOxY',
+  10: null,
+  11: 'https://www.youtube.com/watch?v=fKdBxq9Z070',
+  12: 'https://www.youtube.com/watch?v=gQBSKZX3AxA',
+  13: 'https://www.youtube.com/watch?v=zwJuMP2sXhE',
+  14: 'https://www.youtube.com/watch?v=beMPFCEYQIA',
+  15: 'https://www.youtube.com/watch?v=beMPFCEYQIA',
+  16: 'https://www.youtube.com/watch?v=-GfgSex6GN8',
+  17: 'https://www.youtube.com/watch?v=beMPFCEYQIA',
+  18: 'https://www.youtube.com/watch?v=j4sXtcgw548',
+  19: 'https://www.youtube.com/watch?v=DZNiJpCOhIA',
+  20: 'https://www.youtube.com/watch?v=MhrrcvVVAkY',
+  21: 'https://www.youtube.com/watch?v=7klems0-F_A',
+  22: 'https://www.youtube.com/watch?v=f3FHOb70Xd8',
+  23: null,
+  24: 'https://www.youtube.com/watch?v=H2QbYwdDauo',
+  25: 'https://www.youtube.com/watch?v=H2QbYwdDauo',
+  26: 'https://www.youtube.com/watch?v=pFC6ODRRUp4',
+  27: 'https://www.youtube.com/watch?v=dLqD2HTi9U8',
+  28: 'https://www.youtube.com/watch?v=IekotE34Lio',
+  29: null,
+  30: null,
+  31: 'https://www.youtube.com/watch?v=ACYGHm9az4M',
+  32: 'https://www.youtube.com/watch?v=7BbBkoU43Wo',
+  33: 'https://www.youtube.com/watch?v=nxySVGhpZXY',
+  34: 'https://www.youtube.com/watch?v=u6D9dpix3wE',
+  35: 'https://www.youtube.com/watch?v=NR-Xv1efk4E',
+  36: 'https://www.youtube.com/watch?v=ZEkQPnUlEEM',
+  37: 'https://www.youtube.com/watch?v=vYYu0uk5CZc',
+  38: 'https://www.youtube.com/watch?v=IW27I6ankmU',
+  39: 'https://www.youtube.com/watch?v=EYgcv3Lk5Ow',
+  40: 'https://www.youtube.com/watch?v=5YwR8yatkAw',
+  41: 'https://www.youtube.com/watch?v=bVkzwP1ANwI',
+  42: 'https://www.youtube.com/watch?v=Q6NQ_kbwYpc',
+  43: 'https://www.youtube.com/playlist?list=PLWR9Iu-kkCAaNWbozomx4RP32WAicB-It',
+  44: 'https://www.youtube.com/watch?v=mko1QDup7cs',
+  45: 'https://www.youtube.com/watch?v=ZctrfJpEGtU',
+  46: 'https://www.youtube.com/watch?v=NR-Xv1efk4E',
+  47: 'https://www.youtube.com/watch?v=48vU_bX7IoM',
+  48: 'https://www.youtube.com/watch?v=5xYNFoMBGro',
+  49: 'https://www.youtube.com/watch?v=5xYNFoMBGro',
+  50: 'https://www.youtube.com/watch?v=5xYNFoMBGro',
+  51: 'https://www.youtube.com/watch?v=5xYNFoMBGro',
+  52: 'https://www.youtube.com/watch?v=5xYNFoMBGro',
+  53: 'https://www.youtube.com/watch?v=5xYNFoMBGro',
+  54: 'https://www.youtube.com/watch?v=j87h6xddwK4',
+  55: 'https://www.youtube.com/playlist?list=PLmRr1oo2VoqH2-uyDAVF_aFjKdUNfVGVF',
+  56: 'https://www.youtube.com/playlist?list=PLWR9Iu-kkCAaNWbozomx4RP32WAicB-It',
+  57: 'https://www.youtube.com/watch?v=Q6NQ_kbwYpc',
+  58: null,
+  59: 'https://www.youtube.com/watch?v=GYaZGP1SQq0',
+  60: 'https://www.youtube.com/watch?v=np-6QcgqsFc',
+  61: 'https://www.youtube.com/watch?v=P2x1POxtuKc',
+  62: 'https://www.youtube.com/watch?v=XG0_eccwWyk',
+  63: 'https://www.youtube.com/watch?v=c5bMRuGeJD8',
+  64: null,
+  65: null,
+  66: null,
+  67: null,
+  68: null,
+  69: null
+};
+
+/* ============================================================
+   ПАРСЕР ТЕОРИИ
    ============================================================ */
 function parseTheory(text){
   let blocks = text.split(/\n={3,}\n/);
@@ -293,7 +368,7 @@ function parseTheory(text){
 }
 
 /* ============================================================
-   ПАРСЕР ПРАКТИКИ: ПРАКТИЧЕСКОЕ ЗАДАНИЕ N. + именованные блоки
+   ПАРСЕР ПРАКТИКИ
    ============================================================ */
 const SEC_INLINE=[
   ['goal',              /^(?:Цель)\s*[:\-—]?\s*(.*)$/i],
@@ -370,7 +445,7 @@ function sectionForPracticeNum(n){
 }
 
 /* ============================================================
-   СТРОЧНОЕ ВЫДЕЛЕНИЕ: **жирный**, *курсив*, <b>, <i>
+   СТРОЧНОЕ ВЫДЕЛЕНИЕ
    ============================================================ */
 function renderInline(s){
   let t=escapeHtml(s);
@@ -382,7 +457,6 @@ function renderInline(s){
   t=t.replace(/&lt;code&gt;/g,'<code>').replace(/&lt;\/code&gt;/g,'</code>');
   return t;
 }
-/* строка-подзаголовок: короткая, заканчивается на ":", не список/таблица */
 function isSubhead(line){
   if(/^[•\-\*\d]/.test(line)) return false;
   if(line.includes('|')) return false;
@@ -391,7 +465,7 @@ function isSubhead(line){
 function isKeyHead(line){ return /ключевые\s+понятия|основные\s+понятия|определение/i.test(line); }
 
 /* ============================================================
-   ФОРМАТТЕР ОБЫЧНОГО ТЕКСТА (таблицы, списки, подзаголовки)
+   ФОРМАТТЕРЫ
    ============================================================ */
 function formatAnswer(text){
   if(!text) return '';
@@ -428,9 +502,6 @@ function formatAnswer(text){
   return out;
 }
 
-/* ============================================================
-   ФОРМАТТЕР АЛГОРИТМА: шаги + этапы (ПОДГОТОВИТЕЛЬНЫЙ/ОСНОВНОЙ/...)
-   ============================================================ */
 function formatAlgorithm(text){
   if(!text) return '';
   let out='';
@@ -459,7 +530,33 @@ function rowsToTable(title,rows){
 function escapeHtml(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
 
 /* ============================================================
-   АВТОЗАГРУЗКА ФАЙЛОВ С GITHUB
+   🎬 РЕНДЕР ВИДЕО (автоматически подставляет из PRACTICE_VIDEOS)
+   ============================================================ */
+function renderVideo(url, num){
+  // Если в файле явно указано "не указано" — игнорируем
+  if(url && /не\s+указан|нет\s+видео|будет\s+добавлен/i.test(url)) url = null;
+  
+  // Приоритет: словарь PRACTICE_VIDEOS, иначе ссылка из файла
+  const videoUrl = (PRACTICE_VIDEOS[num] !== undefined ? PRACTICE_VIDEOS[num] : url) || null;
+  
+  if(!videoUrl) return `<div class="video-placeholder"><p>🎬 Видео-материал будет добавлен позже</p></div>`;
+  
+  let embed = videoUrl;
+  // YouTube: watch?v=XXX → embed/XXX
+  embed = embed.replace(/youtube\.com\/watch\?v=([a-zA-Z0-9_-]+)/,'youtube.com/embed/$1');
+  embed = embed.replace(/youtu\.be\/([a-zA-Z0-9_-]+)/,'youtube.com/embed/$1');
+  // YouTube плейлисты
+  embed = embed.replace(/youtube\.com\/playlist\?list=([a-zA-Z0-9_-]+)/,'youtube.com/embed/videoseries?list=$1');
+  // Rutube
+  embed = embed.replace(/rutube\.ru\/video\/([a-zA-Z0-9_-]+)/,'rutube.ru/play/embed/$1');
+  // VK
+  embed = embed.replace(/vk\.com\/video([-\d_]+)/,'vk.com/video_ext.php?oid=$1');
+  
+  return `<div class="video-embed"><iframe src="${embed}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+}
+
+/* ============================================================
+   АВТОЗАГРУЗКА
    ============================================================ */
 async function loadQuestions(){
   let all=[],ok=false;
@@ -479,7 +576,7 @@ function showErrorDialog(){document.getElementById('errorDialog').classList.add(
 function closeErrorDialog(){document.getElementById('errorDialog').classList.remove('active');}
 
 /* ============================================================
-   РЕНДЕР + ВКЛАДКИ
+   РЕНДЕР
    ============================================================ */
 let allQuestions=[],currentTab='theory';
 function renderAll(q){allQuestions=q;renderTab(currentTab);}
@@ -506,6 +603,7 @@ function renderTab(tab){
 function renderHome(main,side){
   const th=allQuestions.filter(q=>q.type==='theory').length;
   const pr=allQuestions.filter(q=>q.type==='practice').length;
+  const withVideo = pr - Object.values(PRACTICE_VIDEOS).filter(v=>v===null).length;
   side.innerHTML='<p style="color:var(--text-light);font-size:.85rem">Выберите раздел в шапке сайта</p>';
   main.innerHTML=`
     <div class="hero"><h2>Добро пожаловать!</h2>
@@ -513,6 +611,7 @@ function renderHome(main,side){
       <div class="stats">
         <div class="stat-card"><div class="stat-number">${th||'—'}</div><div class="stat-label">Теоретических вопросов</div></div>
         <div class="stat-card"><div class="stat-number">${pr||'—'}</div><div class="stat-label">Практических заданий</div></div>
+        <div class="stat-card"><div class="stat-number">${withVideo||'0'}</div><div class="stat-label">Видео-материалов</div></div>
         <div class="stat-card"><div class="stat-number">34</div><div class="stat-label">Экзаменационных билета</div></div>
       </div>
     </div>
@@ -520,11 +619,12 @@ function renderHome(main,side){
       <p>Ресурс содержит полный материал для подготовки к экзамену по учебному предмету «Сестринское дело и манипуляционная техника» для студентов II курса специальности 5-04-0911-05 «Сестринское дело» (Пинский ГМК, 2026/2027).</p>
       <h4>Структура экзамена</h4>
       <ul><li><strong>Теория:</strong> перечень теоретических вопросов с полными ответами</li>
-      <li><strong>Практика:</strong> манипуляции с оснащением, контейнерами и пошаговыми алгоритмами</li>
+      <li><strong>Практика:</strong> манипуляции с оснащением, контейнерами, пошаговыми алгоритмами и видео</li>
       <li><strong>НПА:</strong> нормативные правовые акты Республики Беларусь</li></ul>
       <h4>Как пользоваться</h4>
       <ol><li>Выберите раздел в шапке сайта</li><li>Используйте поиск по вопросам и ответам</li>
-      <li>Нажмите на карточку, чтобы раскрыть ответ</li><li>Проверяйте знания в режиме «Экзамен»</li></ol>
+      <li>Нажмите на карточку, чтобы раскрыть ответ</li><li>Смотрите видео-демонстрации манипуляций</li>
+      <li>Проверяйте знания в режиме «Экзамен»</li></ol>
     </div>`;
   document.getElementById('progress').textContent=(th+pr)+' материалов';
 }
@@ -538,10 +638,8 @@ function buildQuestionCard(q){
     if(q.equipmentHtml) body+=`<div class="equipment-box"><h4>🧰 Что накрыть на манипуляционный стол:</h4>${q.equipmentHtml}</div>`;
     if(q.algorithmHtml) body+=`<div class="algorithm"><h4>📋 Алгоритм выполнения:</h4>${q.algorithmHtml}</div>`;
     if(q.containersHtml) body+=`<div class="containers-box"><h4>🗑️ Куда и в какие контейнеры сложить:</h4>${q.containersHtml}</div>`;
-    if(q.video){
-      if(/https?:\/\//i.test(q.video)) body+=`<div class="video-placeholder"><p>📹 Видео-материал: <a href="${q.video}" target="_blank" rel="noopener">Открыть видео</a></p></div>`;
-      else body+=`<div class="video-placeholder"><p>🎬 Видео-материал будет добавлен позже</p></div>`;
-    }
+    // 🎬 Видео подставляется АВТОМАТИЧЕСКИ из словаря PRACTICE_VIDEOS
+    body += renderVideo(q.video, q.num);
     if(q.mainHtml) body+=`<div class="main-answer">${q.mainHtml}</div>`;
   } else {
     body=q.answerHtml||'<p><em>Ответ отсутствует</em></p>';
@@ -571,7 +669,6 @@ document.querySelectorAll('.nav-tab').forEach(t=>t.onclick=()=>{
   document.querySelectorAll('.nav-tab').forEach(x=>x.classList.remove('active'));
   t.classList.add('active');renderTab(t.dataset.tab);});
 
-/* ================= ПОИСК ================= */
 document.getElementById('searchInput').addEventListener('input',e=>{
   const q=e.target.value.toLowerCase().trim();
   document.querySelectorAll('.q-card').forEach(card=>{
@@ -584,7 +681,6 @@ document.getElementById('searchInput').addEventListener('input',e=>{
     sec.style.display=vis?'':'none';});
 });
 
-/* ================= РУЧНАЯ ЗАГРУЗКА ФАЙЛА ================= */
 document.getElementById('fileInput').addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f) return;
   const r=new FileReader();
@@ -593,7 +689,9 @@ document.getElementById('fileInput').addEventListener('change',e=>{
     allQuestions=allQuestions.concat(qs);renderTab(currentTab);};
   r.readAsText(f,'UTF-8');});
 
-/* ================= ЭКЗАМЕН ================= */
+/* ============================================================
+   ЭКЗАМЕН
+   ============================================================ */
 let curQ=[],timer,timeLeft=1800;
 function openExam(){if(!allQuestions.length){alert('Сначала дождитесь загрузки вопросов!');return;}
   const g=document.getElementById('ticketsGrid');g.innerHTML='';
